@@ -3,12 +3,27 @@ const route      = useRoute()
 const isMenuOpen = ref(false)
 const isMounted  = ref(false)
 
+const isMobileMenuOpen = ref(false)
+let desktopQuery: MediaQueryList | undefined
+
 onMounted(() => {
   isMounted.value = true
   window.addEventListener('keydown', closeOnEscape)
+
+  desktopQuery = window.matchMedia('(min-width: 901px)')
+  desktopQuery.addEventListener('change', closeAllMenus)
 })
 
-onUnmounted(() => window.removeEventListener('keydown', closeOnEscape))
+onUnmounted(() => {
+  window.removeEventListener('keydown', closeOnEscape)
+  desktopQuery?.removeEventListener('change', closeAllMenus)
+})
+
+// Al cambiar entre móvil y escritorio no debe quedar abierto el menú del otro
+const closeAllMenus = () => {
+  isMenuOpen.value       = false
+  isMobileMenuOpen.value = false
+}
 
 const closeOnEscape = (event: KeyboardEvent) => {
   if (event.key === 'Escape') isMenuOpen.value = false
@@ -37,6 +52,15 @@ const closeMenu = () => {
       <NuxtLink to="/#informacion" @click="closeMenu"                 class="font-size-nav" :class="{ current: isCurrent('#informacion') }">Información</NuxtLink>
       <NuxtLink to="/#contacto" @click="closeMenu"                    class="font-size-nav" :class="{ current: isCurrent('#contacto') }"   >Contacto   </NuxtLink>
     </nav>
+
+    <button
+      type="button" class="menu-toggle" aria-label="Abrir menú" aria-haspopup="dialog"
+      @click="isMobileMenuOpen = true"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    </button>
+
+    <LayoutMobileMenu v-if="isMobileMenuOpen" @close="isMobileMenuOpen = false" />
 
     <template v-if="isMenuOpen">
       <div class="backdrop" @click="isMenuOpen = false" />
@@ -137,5 +161,34 @@ const closeMenu = () => {
   right:      0;
   height:     100vh;
   background: rgb(0 0 0 / 45%);
+}
+
+.menu-toggle {
+  display:     none;
+  width:       44px;
+  height:      44px;
+  margin-left: auto;
+  padding:     8px;
+  border:      0;
+  background:  none;
+  color:       var(--primary);
+  cursor:      pointer;
+}
+
+.menu-toggle svg {
+  display:        block;
+  width:          100%;
+  height:         100%;
+  fill:           none;
+  stroke:         currentColor;
+  stroke-width:   2;
+  stroke-linecap: round;
+}
+
+@media (max-width: 900px) {
+  .header      { padding: .75rem 1.25rem; }
+  .logo        { height: 64px; }
+  .nav         { display: none; }
+  .menu-toggle { display: block; }
 }
 </style>
