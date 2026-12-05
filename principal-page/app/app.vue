@@ -1,6 +1,11 @@
+<script setup lang="ts">
+import '~/assets/css/colors.css'
+</script>
+
 <template>
   <div>
     <NuxtRouteAnnouncer />
-    <NuxtWelcome />
+    <LayoutHeader />
+    <NuxtPage />
   </div>
 </template>
