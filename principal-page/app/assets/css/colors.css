@@ -1,0 +1,13 @@
+﻿:root {
+    --primary:    #381851;
+    --secondary:  #2874a6;
+    --tertiary:   #398a79;
+    --quaternary: #2e7262;
+    --quinary:    #F0EAF4;
+    --senary:     #f2f2f2;
+    --font-family: 'Calibri', serif;
+}
+
+body {
+    font-family: var(--font-family), sans-serif;
+}
