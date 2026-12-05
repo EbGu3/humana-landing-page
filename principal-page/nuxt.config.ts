@@ -3,5 +3,5 @@ export default defineNuxtConfig({
   modules: ['@nuxt/image', '@nuxt/fonts', '@nuxt/a11y', '@nuxtjs/i18n'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  css: ['~/assets/css/colors.css', '~/assets/css/size.css'],
+  css: ['~/assets/css/colors.css', '~/assets/css/size.css', '~/assets/css/styles.css'],
 })

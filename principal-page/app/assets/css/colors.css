@@ -5,9 +5,12 @@
     --quaternary: #2e7262;
     --quinary:    #F0EAF4;
     --senary:     #f2f2f2;
+    --tone:       #f3efea;
     --font-family: 'Calibri', serif;
 }
 
 body {
+    overflow: hidden;
+    margin: 0;
     font-family: var(--font-family), sans-serif;
 }

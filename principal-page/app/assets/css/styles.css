@@ -1,0 +1,4 @@
+﻿.bt-select:hover {
+    background-color: var(--tertiary) !important;
+    transform: translateY(-2px);
+}
