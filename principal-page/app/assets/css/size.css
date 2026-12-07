@@ -25,3 +25,37 @@
         font-size: 24px;
     }
 }
+
+.font-size-text-1 {
+    font-size: 32px;
+}
+
+@media (min-width: 768px) {
+    .font-size-text-1 {
+        font-size: 34px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .font-size-text-1 {
+        font-size: 38px;
+    }
+}
+
+@media (min-width: 1280px) {
+    .font-size-text-1 {
+        font-size: 46px;
+    }
+}
+
+@media (min-width: 1440px) {
+    .font-size-text-1 {
+        font-size: 52px;
+    }
+}
+
+@media (min-width: 1920px) {
+    .font-size-text-1 {
+        font-size: 62px;
+    }
+}
