@@ -93,10 +93,6 @@ const close = () => emit('close')
         </ul>
       </nav>
     </div>
-
-    <div class="footer">
-      <a href="https://wa.me/50240685738" target="_blank" rel="noopener" class="cta" @click="close">Agendar cita →</a>
-    </div>
   </dialog>
 </template>
 
@@ -266,19 +262,4 @@ button {
   text-decoration: none;
 }
 
-.footer {
-  padding: 12px 20px calc(20px + env(safe-area-inset-bottom));
-}
-
-.cta {
-  display:         flex;
-  align-items:     center;
-  justify-content: center;
-  min-height:      54px;
-  border-radius:   999px;
-  background:      var(--secondary);
-  color:           #fff;
-  font-weight:     600;
-  text-decoration: none;
-}
 </style>
