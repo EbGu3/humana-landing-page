@@ -3,9 +3,17 @@ import '~/assets/css/colors.css'
 </script>
 
 <template>
-  <div>
+  <div class="app">
     <NuxtRouteAnnouncer />
     <LayoutHeader />
     <NuxtPage />
   </div>
 </template>
+
+<style scoped>
+.app {
+  display:        flex;
+  flex-direction: column;
+  min-height:     100dvh;
+}
+</style>
