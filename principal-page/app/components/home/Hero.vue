@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { TypewriterSegment } from '~/composables/useTypewriter'
 import { whatsappUrl            } from '~/data/contact'
-import videoSrc                   from '~/assets/videos/demo1.mp4'
+import videoSrc                   from '~/assets/videos/demo3.mp4'
 
 const showVideo   = ref(false)
 const videoLoaded = ref(false)
