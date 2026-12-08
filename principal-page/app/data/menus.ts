@@ -4,6 +4,7 @@ import columnaVertebralImage from '~/assets/images/especialidades/columna-verteb
 import cirugiaDolorImage     from '~/assets/images/especialidades/cirugia-dolor.png'
 import tumorCerebralImage    from '~/assets/images/especialidades/tumore-cerebral.png'
 import psicocirugiaImage     from '~/assets/images/especialidades/psicocirugía.png'
+import equipoImage           from '~/assets/images/doctores/team.png'
 
 export interface MenuItem {
   id:     number
@@ -84,8 +85,8 @@ export const infoTabs: MenuTab[] = [
       {
         id:     1,
         label:  'Equipo médico',
-        image:  '', // pendiente
-        detail: '', // pendiente
+        image:  equipoImage,
+        detail: 'Nos dedicamos a ofrecer una atención de excelencia, asegurando que usted y tu familia estén en manos de profesionales íntegros',
         link:   '/equipo'
       }
     ]
