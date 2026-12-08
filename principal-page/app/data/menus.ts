@@ -11,6 +11,7 @@ export interface MenuItem {
   image:  string
   detail: string
   tone?:  string // color claro del panel, parecido al fondo de la foto
+  link?:  string // destino de "Más información"
 }
 
 export interface MenuTab {
@@ -73,4 +74,20 @@ export const aboutLinks: string[] = [
   'Quiénes somos',
   'Qué hacemos por usted',
   'Recurso quirúrgico'
+]
+
+// Menú "Información"
+export const infoTabs: MenuTab[] = [
+  {
+    label: 'Especialistas',
+    items: [
+      {
+        id:     1,
+        label:  'Equipo médico',
+        image:  '', // pendiente
+        detail: '', // pendiente
+        link:   '/equipo'
+      }
+    ]
+  }
 ]
