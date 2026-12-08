@@ -8,6 +8,7 @@ useSeoMeta({
 <template>
   <main>
     <TeamDoctorCarousel />
+    <TeamDoctorList />
   </main>
 </template>
 

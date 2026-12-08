@@ -120,7 +120,8 @@ const closeMenu = () => {
 }
 
 .header {
-  position:   relative;
+  position:   sticky; /* la navegación queda visible al desplazar */
+  top:        0;
   z-index:    20;
   background: #fff;
 }
@@ -156,11 +157,13 @@ const closeMenu = () => {
 }
 
 .dropdown {
-  position: absolute;
-  top:      100%;
-  left:     0;
-  right:    0;
-  z-index:  2;
+  position:   absolute;
+  top:        100%;
+  left:       0;
+  right:      0;
+  z-index:    2;
+  max-height: calc(100dvh - 143px); /* en pantallas bajas el menú se desplaza por dentro */
+  overflow-y: auto;
 }
 
 .backdrop {

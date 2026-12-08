@@ -5,4 +5,11 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 143px; /* alto del header fijo */
+}
+
+@media (max-width: 900px) {
+    html {
+        scroll-padding-top: 89px;
+    }
 }

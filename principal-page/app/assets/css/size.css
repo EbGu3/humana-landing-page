@@ -76,3 +76,15 @@
 }
 
 
+/* font-size-text-3 */
+
+.font-size-text-3 {
+    font-size: 18px;
+}
+
+@media (min-width: 1920px) {
+    .font-size-text-3 {
+        font-size: 20px;
+    }
+}
+
