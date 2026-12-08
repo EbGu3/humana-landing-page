@@ -14,3 +14,10 @@ body {
     margin: 0;
     font-family: var(--font-family), sans-serif;
 }
+
+/* en móvil las páginas sí necesitan desplazarse */
+@media (max-width: 900px) {
+    body {
+        overflow: auto;
+    }
+}
