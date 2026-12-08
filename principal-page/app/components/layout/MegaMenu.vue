@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import { tabs, type MenuTab } from '~/data/menus'
+import type { MenuTab } from '~/data/menus'
 
-const activeTab  = ref(tabs[0]!)
-const activeItem = ref(tabs[0]!.items[0])
+const props = defineProps<{ tabs: MenuTab[] }>()
+const emit  = defineEmits<{ navigate: [] }>()
+
+const activeTab  = ref(props.tabs[0]!)
+const activeItem = ref(props.tabs[0]!.items[0])
 
 const selectTab = (tab: MenuTab) => {
   activeTab.value  = tab
@@ -43,8 +46,8 @@ const selectTab = (tab: MenuTab) => {
 
         <div class="info">
           <h3 class="mg-center" >{{ activeItem.label }}</h3>
-          <p style="text-align: center">{{ activeItem.detail || '[Descripción breve de la especialidad y en qué casos ayuda.]' }}</p>
-          <a href="#" class="mg-center bt-select">Más información →</a>
+          <p v-if="activeItem.detail" style="text-align: center">{{ activeItem.detail }}</p>
+          <NuxtLink :to="activeItem.link ?? '#'" class="mg-center bt-select" @click="emit('navigate')">Más información →</NuxtLink>
         </div>
       </div>
       <div v-else class="preview">

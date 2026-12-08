@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { tabs, aboutLinks } from '~/data/menus'
+import { tabs, infoTabs, aboutLinks } from '~/data/menus'
 
-type Section = 'especialistas' | 'nosotros'
+type Section = 'especialistas' | 'nosotros' | 'informacion'
 
 const emit        = defineEmits<{ close: [] }>()
 const route       = useRoute()
@@ -9,6 +9,7 @@ const dialog      = useTemplateRef<HTMLDialogElement>('dialog')
 const openSection = ref<Section | null>(null)
 
 const specialties = tabs[0]!.items
+const infoLinks   = infoTabs[0]!.items
 
 // showModal() da gratis el cierre con Esc y mantiene el foco dentro del menú
 onMounted(() => dialog.value?.showModal())
@@ -19,7 +20,7 @@ const toggle = (section: Section) => {
 
 // Con una sección desplegada, solo ella se ve seleccionada
 const isCurrent = (hash: string) =>
-       !openSection.value && (route.hash || '#inicio') === hash
+       !openSection.value && route.path === '/' && (route.hash || '#inicio') === hash
 
 const close = () => emit('close')
 </script>
@@ -78,6 +79,23 @@ const close = () => emit('close')
             <ul v-if="openSection === 'nosotros'" class="sublist">
               <li v-for="label in aboutLinks" :key="label">
                 <NuxtLink to="/#nosotros" class="sublink" @click="close">{{ label }}</NuxtLink>
+              </li>
+            </ul>
+          </li>
+
+          <li>
+            <button type="button" class="row" :aria-expanded="openSection === 'informacion'" @click="toggle('informacion')">
+              <span class="badge">
+                <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01" /></svg>
+              </span>
+              <span>Información</span>
+              <span class="chevron">
+                <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+              </span>
+            </button>
+            <ul v-if="openSection === 'informacion'" class="sublist">
+              <li v-for="item in infoLinks" :key="item.id">
+                <NuxtLink :to="item.link ?? '#'" class="sublink" @click="close">{{ item.label }}</NuxtLink>
               </li>
             </ul>
           </li>

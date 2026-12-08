@@ -49,7 +49,7 @@ const fullTitle         = title.map(segment => segment.text).join('').replace(/\
 
       <div class="actions">
         <a :href="whatsappUrl" target="_blank" rel="noopener" class="btn btn-primary">Contáctanos</a>
-        <a href="#equipo"   class="btn btn-outline">Nuestro equipo</a>
+        <NuxtLink to="/equipo" class="btn btn-outline">Nuestro equipo</NuxtLink>
       </div>
 
       <a href="#informacion" class="scroll" aria-label="Ver más">

@@ -1,7 +1,12 @@
 <script setup lang="ts">
-const route      = useRoute()
-const isMenuOpen = ref(false)
-const isMounted  = ref(false)
+import { tabs, infoTabs } from '~/data/menus'
+
+type Menu = 'about' | 'info'
+
+const route     = useRoute()
+const openMenu  = ref<Menu | null>(null)
+const isMounted = ref(false)
+const menuTabs  = computed(() => openMenu.value === 'info' ? infoTabs : tabs)
 
 const isMobileMenuOpen = ref(false)
 let desktopQuery: MediaQueryList | undefined
@@ -21,24 +26,25 @@ onUnmounted(() => {
 
 // Al cambiar entre móvil y escritorio no debe quedar abierto el menú del otro
 const closeAllMenus = () => {
-  isMenuOpen.value       = false
+  openMenu.value         = null
   isMobileMenuOpen.value = false
 }
 
 const closeOnEscape = (event: KeyboardEvent) => {
-  if (event.key === 'Escape') isMenuOpen.value = false
+  if (event.key === 'Escape') closeMenu()
 }
 
 const isCurrent = (hash: string) =>
-       !isMenuOpen.value
+       !openMenu.value
+       && route.path === '/'
        && ((isMounted.value && route.hash) || '#inicio') === hash
 
-const changeStatusMenu = () => {
-  isMenuOpen.value = !isMenuOpen.value
+const toggleMenu = (menu: Menu) => {
+  openMenu.value = openMenu.value === menu ? null : menu
 }
 
 const closeMenu = () => {
-  isMenuOpen.value = false
+  openMenu.value = null
 }
 
 </script>
@@ -48,8 +54,8 @@ const closeMenu = () => {
     <img src="~/assets/images/imagen2.png" alt="Humana" class="logo">
     <nav class="nav" aria-label="Principal">
       <NuxtLink to="/#inicio" @click="closeMenu"                      class="font-size-nav" :class="{ current: isCurrent('#inicio') }"     >Inicio     </NuxtLink>
-      <button   type="button"      @click="changeStatusMenu()"  class="font-size-nav" :aria-expanded="isMenuOpen"                          >Acerca de  </button>
-      <NuxtLink to="/#informacion" @click="closeMenu"                 class="font-size-nav" :class="{ current: isCurrent('#informacion') }">Información</NuxtLink>
+      <button   type="button"      @click="toggleMenu('about')"       class="font-size-nav" :aria-expanded="openMenu === 'about'"          >Acerca de  </button>
+      <button   type="button"      @click="toggleMenu('info')"        class="font-size-nav" :aria-expanded="openMenu === 'info'" :class="{ current: !openMenu && route.path === '/equipo' }">Información</button>
       <NuxtLink to="/#contacto" @click="closeMenu"                    class="font-size-nav" :class="{ current: isCurrent('#contacto') }"   >Contacto   </NuxtLink>
     </nav>
 
@@ -62,9 +68,9 @@ const closeMenu = () => {
 
     <LayoutMobileMenu v-if="isMobileMenuOpen" @close="isMobileMenuOpen = false" />
 
-    <template v-if="isMenuOpen">
-      <div class="backdrop" @click="isMenuOpen = false" />
-      <LayoutMegaMenu class="dropdown" />
+    <template v-if="openMenu">
+      <div class="backdrop" @click="closeMenu" />
+      <LayoutMegaMenu :key="openMenu" :tabs="menuTabs" class="dropdown" @navigate="closeMenu" />
     </template>
   </header>
 </template>
@@ -137,8 +143,11 @@ const closeMenu = () => {
   font-weight:         bold;
 }
 
-.nav button[aria-expanded="true"] {
+.nav button[aria-expanded="true"],
+.nav button.current {
   border-bottom-color: var(--secondary);
+  color:               var(--secondary);
+  font-weight:         bold;
 }
 
 .nav button:focus-visible {
