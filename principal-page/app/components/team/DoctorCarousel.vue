@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { whatsappUrl } from '~/data/contact'
-import { doctors     } from '~/data/doctors'
+import { doctors, doctorName } from '~/data/doctors'
 
 const SWIPE_DISTANCE = 50 // píxeles mínimos para contar como deslizamiento
 
 const activeIndex  = ref(0)
 const direction    = ref<'next' | 'prev'>('next')
 const activeDoctor = computed(() => doctors[activeIndex.value]!)
-const doctorName   = computed(() => `${activeDoctor.value.gender === 'F' ? 'Dra.' : 'Dr.'} ${activeDoctor.value.name}`)
+const activeName   = computed(() => doctorName(activeDoctor.value))
 
 const goTo = (index: number, to: 'next' | 'prev') => {
   direction.value   = to
@@ -52,13 +52,22 @@ const onPointerUp = (event: PointerEvent) => {
     <div class="info" aria-live="polite">
       <Transition :name="direction" mode="out-in">
         <article :key="activeDoctor.id">
-          <ul class="specialties" aria-label="Especialidades">
+          <h2 class="name">{{ activeName }}</h2>
+          <p class="description font-size-text-3">{{ activeDoctor.description }}</p>
+
+          <ul class="specialties font-size-text-2" aria-label="Especialidades">
             <li v-for="specialty in activeDoctor.specialties" :key="specialty">{{ specialty }}</li>
           </ul>
 
-          <h2 class="name">{{ doctorName }}</h2>
-          <p class="description">{{ activeDoctor.description }}</p>
-          <p class="education"><strong>Formación</strong>{{ activeDoctor.education }}</p>
+          <div class="education">
+            <strong class="font-size-text-3" style="margin-bottom: 1rem;border-bottom: thin solid;border-color: var(--tone)">Formación</strong>
+            <ul>
+              <li v-for="study in activeDoctor.education" :key="study.institution ?? study.degrees[0]">
+                <span v-if="study.institution" class="institution">{{ study.institution }}</span>
+                <span v-for="degree in study.degrees" :key="degree"> - {{ degree }}</span>
+              </li>
+            </ul>
+          </div>
         </article>
       </Transition>
     </div>
@@ -90,7 +99,7 @@ const onPointerUp = (event: PointerEvent) => {
       <Transition name="fade" mode="out-in">
         <img
           v-if="activeDoctor.image" :key="activeDoctor.id"
-          :src="activeDoctor.image" :alt="doctorName" class="photo" draggable="false"
+          :src="activeDoctor.image" :alt="activeName" class="photo" draggable="false"
         >
       </Transition>
     </div>
@@ -161,10 +170,9 @@ const onPointerUp = (event: PointerEvent) => {
 
 .specialties li {
   padding:       6px 14px;
-  border:        1.5px solid #c3a9d6;
+  border:        1.5px solid var(--tertiary);
   border-radius: 999px;
-  color:         var(--primary);
-  font-size:     13px;
+  color:         var(--tertiary);
 }
 
 .description,
@@ -177,6 +185,21 @@ const onPointerUp = (event: PointerEvent) => {
 .education strong {
   display: block;
   color:   var(--primary);
+}
+
+.education ul {
+  margin:     0;
+  padding:    0;
+  list-style: none;
+}
+
+.education li { margin-bottom: 10px; }
+
+.education li span { display: block; }
+
+.education .institution {
+  color:       var(--tertiary);
+  font-weight: 600;
 }
 
 .book {
@@ -246,9 +269,14 @@ const onPointerUp = (event: PointerEvent) => {
 .counter { margin-left: 8px; color: var(--primary); font-size: 13px; }
 
 .media {
-  position:    relative;
-  grid-column: 2;
-  grid-row:    1 / -1;
+  position:     relative;
+  grid-column:  2;
+  grid-row:     1 / -1;
+  align-self:   start;
+  justify-self: end;
+  /* mismo cuadro 3:4 para todos, sin pasar del alto de la pantalla (143px es el header) */
+  width:        min(100%, calc((100dvh - 143px) * .75));
+  aspect-ratio: 3 / 4;
   background:  /* se ve si el doctor no tiene foto */
     linear-gradient(180deg, #fff, transparent 45%),
     linear-gradient(135deg, #f7f4f9, #eef6fa);
@@ -273,19 +301,7 @@ const onPointerUp = (event: PointerEvent) => {
 .fade-enter-from, .fade-leave-to { opacity: 0; }
 
 @media (max-width: 900px) {
-  .team { display: flex; flex-direction: column; min-height: 0; }
-
-  .media {
-    order:      -1; /* la foto va arriba en móvil */
-    height:     320px;
-    mask-image: linear-gradient(to bottom, #000 75%, transparent);
-  }
-
-  .heading,
-  .info,
-  .footer  { padding-right: 20px; padding-left: 20px; }
-  .heading { padding-top: 24px; }
-  .info    { min-height: 260px; }
+  .team { display: none; } /* en móvil se usa DoctorList */
 }
 
 @media (prefers-reduced-motion: reduce) {
