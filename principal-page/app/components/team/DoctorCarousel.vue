@@ -112,7 +112,7 @@ const onPointerUp = (event: PointerEvent) => {
   flex:                  1;
   grid-template-columns: 55% 45%;
   grid-template-rows:    1fr auto auto auto 1fr;
-  min-height:            640px;
+  min-height:            max(600px, calc(100dvh - 143px));
   overflow:              hidden;
   background:            linear-gradient(180deg, #fff 30%, #faf8f6); /* arranca igual que el header */
   touch-action:          pan-y; /* el scroll vertical sigue funcionando al deslizar */
@@ -125,9 +125,9 @@ const onPointerUp = (event: PointerEvent) => {
   padding:     0 24px 0 clamp(24px, 6vw, 96px);
 }
 
-.heading { grid-row: 2; padding-top: 48px; }
+.heading { grid-row: 2; padding-top: 24px; }
 .info    { grid-row: 3; min-height: 220px; }
-.footer  { grid-row: 4; padding-bottom: 48px; }
+.footer  { grid-row: 4; padding-bottom: 24px; }
 
 .eyebrow {
   display:        flex;
@@ -155,7 +155,7 @@ const onPointerUp = (event: PointerEvent) => {
   line-height: 1.2;
 }
 
-.title  { margin: 0 0 32px; }
+.title  { margin: 0 0 20px; }
 .accent { color: #8a5fb0; }
 .name   { margin: 0 0 12px; font-size: 28px; }
 
