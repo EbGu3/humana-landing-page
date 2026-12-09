@@ -28,6 +28,7 @@ main {
 }
 
 @media (max-width: 900px) {
-  .first-screen { min-height: 0; }
+  /* svh = alto con las barras del navegador visibles, así la siguiente sección no asoma en el iPhone */
+  .first-screen { min-height: calc(100svh - 89px); }
 }
 </style>

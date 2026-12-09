@@ -234,6 +234,7 @@ onMounted(() => {
 
 .photo {
   position:    absolute;
+  inset:       0; /* pegada al contenedor aunque el texto esté centrado */
   width:       100%;
   height:      100%;
   object-fit:  cover;
@@ -277,27 +278,36 @@ onMounted(() => {
 }
 
 @media (max-width: 900px) {
-  .specialties { flex-direction: column; min-height: 0; }
-
-  .media {
-    position:   relative;
-    order:      -1; /* la foto va arriba en móvil */
-    width:      100%;
-    height:     240px;
-    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  /* ocupa toda la pantalla bajo el header: título arriba, el botón abajo; sin foto en móvil */
+  .specialties {
+    flex-direction: column;
+    min-height:     calc(100svh - 89px);
+    padding:        32px 20px 28px;
+    box-sizing:     border-box;
+    text-align:     center;
   }
 
-  .content  { flex: 1; align-items: center; margin-left: 0; padding: 8px 20px 40px; text-align: center; }
-  .eyebrow  { justify-content: center; }
-  .eyebrow::after {
-    width:      28px;
-    height:     1px;
-    background: currentColor;
-    content:    '';
+  /* los hijos del contenido se acomodan directo en la columna para poder poner la foto en medio */
+  .content { display: contents; }
+
+  .eyebrow { order: 1; justify-content: center; margin: 0 0 8px; }
+  .eyebrow::before, .bar { display: none; }
+  .title   { order: 2; margin: 0; font-size: clamp(30px, 8.5vw, 40px); }
+  .accent { display: block; } /* "especialidades" en su propia línea */
+
+  .media { display: none; }
+
+  .info     { order: 4; min-height: 130px; margin-top: auto; }
+  .controls { order: 5; justify-content: center; margin-top: 12px; }
+  .counter  { flex-basis: 100%; margin: 4px 0 0; text-align: center; }
+
+  .more {
+    order:           6;
+    justify-content: center;
+    align-self:      stretch;
+    margin-top:      auto;
+    transform:       none;
   }
-  .title    { font-size: clamp(30px, 8.5vw, 40px); }
-  .info     { min-height: 130px; }
-  .controls { justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
