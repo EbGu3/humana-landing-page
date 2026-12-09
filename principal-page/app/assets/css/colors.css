@@ -10,7 +10,6 @@
 }
 
 body {
-    overflow: hidden;
     margin: 0;
     font-family: var(--font-family), sans-serif;
 }
