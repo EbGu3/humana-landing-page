@@ -30,37 +30,37 @@ export const tabs: MenuTab[] =
                               id:     1,
                               label:  'Epilepsia',
                               image:  epilepsiaImage,
-                              detail: 'Diagnóstico y tratamiento especializado para pacientes con epilepsia de difícil control'
+                              detail: 'Diagnóstico integral y tratamiento personalizado para los trastornos convulsivos.'
                             },
                             {
                               id:     2,
                               label:  'Columna vertebral',
                               image:  columnaVertebralImage,
-                              detail: 'Cirugía guiada por neuronavegación para corregir, descomprimir o estabilizar la columna y recuperar movilidad.'
+                              detail: 'Cirugía avanzada para aliviar el dolor y mejorar la movilidad.'
                             },
                             {
                               id:     3,
                               label:  'Parkinson',
                               image:  parkinsonImage,
-                              detail: 'Tratamiento especializado con medicamentos, fisioterapia y cirugía para controlar los síntomas del Parkinson'
+                              detail: 'Atención avanzada para trastornos del movimiento para mejorar la calidad de vida.'
                             },
                             {
                               id:     4,
                               label:  'Cirugía de dolor intratable',
                               image:  cirugiaDolorImage,
-                              detail: '¿El dolor te impide caminar o dormir? Existen opciones quirúrgicas para ayudarte a controlarlo.'
+                              detail: 'Programas integrados de manejo del dolor adaptados a cada paciente.'
                             },
                             {
                               id:     5,
                               label:  'Tumores cerebrales',
                               image:  tumorCerebralImage,
-                              detail: '¿Síntomas neurológicos que te preocupan? Una evaluación a tiempo puede hacer la diferencia'
+                              detail: 'Neurooncología de vanguardia con experiencia multidisciplinaria.'
                             },
                             {
                               id:     6,
                               label:  'Psicocirugía',
                               image:  psicocirugiaImage,
-                              detail: 'Opción quirúrgica especializada para trastornos mentales graves que no han respondido a otros tratamientos.'
+                              detail: 'ratamientos especializados para trastornos neurológicos complejos.'
                             }
                         ],
                       },
