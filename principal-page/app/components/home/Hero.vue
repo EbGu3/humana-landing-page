@@ -52,7 +52,7 @@ const fullTitle         = title.map(segment => segment.text).join('').replace(/\
         <NuxtLink to="/equipo" class="btn btn-outline">Nuestro equipo</NuxtLink>
       </div>
 
-      <a href="#informacion" class="scroll" aria-label="Ver más">
+      <a href="#especialidades" class="scroll" aria-label="Ver más">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
       </a>
     </div>
