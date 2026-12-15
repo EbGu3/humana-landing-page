@@ -73,6 +73,7 @@ onMounted(() => {
 
         <span class="counter">{{ activeIndex + 1 }} de {{ testimonials.length }}</span>
       </div>
+
     </div>
 
     <!-- escritorio: un testimonio a la vez -->
@@ -102,11 +103,15 @@ onMounted(() => {
         />
       </div>
     </div>
+    <a href="#contacto" class="scroll" aria-label="Ver más">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+    </a>
   </section>
 </template>
 
 <style scoped>
 .testimonials {
+  position:              relative;
   display:               grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
   align-items:           center;
@@ -233,6 +238,9 @@ onMounted(() => {
 .armed:not(.revealed) .track,
 .armed:not(.revealed) .mobile-nav { opacity: 0; }
 
+/* la flecha de bajar también aparece y se desvanece con la sección */
+.armed:not(.revealed) .scroll { opacity: 0; }
+
 /* al salir se desvanece en lugar de desaparecer de golpe */
 .armed .content > *,
 .armed .player,
@@ -258,8 +266,40 @@ onMounted(() => {
   to   { opacity: 1; transform: none; }
 }
 
+/* flecha para bajar a la siguiente sección (igual que la del inicio) */
+.scroll {
+  position:        absolute;
+  bottom:          24px;
+  left:            50%;
+  z-index:         2;
+  translate:       -50% 0; /* centrada en la pantalla */
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  width:           40px;
+  height:          40px;
+  border:          1.5px solid var(--secondary);
+  border-radius:   50%;
+  background:      #fff;
+  color:           var(--secondary);
+  transition:      background-color .2s, color .2s, opacity .3s;
+}
+
+.scroll:hover { background: var(--secondary); color: #fff; }
+
+.scroll svg {
+  width:           18px;
+  height:          18px;
+  fill:            none;
+  stroke:          currentColor;
+  stroke-width:    2;
+  stroke-linecap:  round;
+  stroke-linejoin: round;
+}
+
 /* ───────── móvil ───────── */
 @media (max-width: 900px) {
+  .scroll { display: none; } /* en móvil no se muestra, igual que en el inicio */
   .testimonials {
     grid-template-columns: minmax(0, 1fr);
     align-content:         center;

@@ -51,11 +51,11 @@ const fullTitle         = title.map(segment => segment.text).join('').replace(/\
         <a :href="whatsappUrl" target="_blank" rel="noopener" class="btn btn-primary">Contáctanos</a>
         <NuxtLink to="/equipo" class="btn btn-outline">Nuestro equipo</NuxtLink>
       </div>
-
-      <a href="#especialidades" class="scroll" aria-label="Ver más">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
-      </a>
     </div>
+
+    <a href="#especialidades" class="scroll" aria-label="Ver más">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+    </a>
 
     <div class="media" aria-hidden="true">
       <video
@@ -172,16 +172,24 @@ const fullTitle         = title.map(segment => segment.text).join('').replace(/\
 .btn-outline:hover   { background: var(--secondary); color: #fff; }
 
 .scroll {
+  position:        absolute;
+  bottom:          24px;
+  left:            50%;
+  z-index:         2;
+  translate:       -50% 0; /* centrada en la pantalla */
   display:         flex;
   align-items:     center;
   justify-content: center;
   width:           40px;
   height:          40px;
-  margin-top:      40px;
   border:          1.5px solid var(--secondary);
   border-radius:   50%;
+  background:      #fff; /* se lee bien tanto sobre el fondo blanco como sobre el video */
   color:           var(--secondary);
+  transition:      background-color .2s, color .2s;
 }
+
+.scroll:hover { background: var(--secondary); color: #fff; }
 
 .scroll svg {
   width:           18px;

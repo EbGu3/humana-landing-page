@@ -241,7 +241,15 @@ const onPointerUp = (event: PointerEvent) => {
   cursor:          pointer;
 }
 
-.arrow { width: 32px; }
+.arrow {
+  width:         40px;
+  height:        40px;
+  border:        1px solid var(--primary);
+  border-radius: 50%;
+  transition:    background-color .2s, color .2s;
+}
+
+.arrow:hover { background: var(--primary); color: #fff; }
 
 .arrow svg {
   width:           18px;
