@@ -291,7 +291,8 @@ onMounted(() => {
   .content { display: contents; }
 
   .eyebrow { order: 1; justify-content: center; margin: 0 0 8px; }
-  .eyebrow::before, .bar { display: none; }
+  .bar { display: none; }
+  .eyebrow::after { width: 28px; height: 1px; background: currentColor; content: ''; } /* línea a ambos lados, como en Testimonios */
   .title   { order: 2; margin: 0; font-size: clamp(30px, 8.5vw, 40px); }
   .accent { display: block; } /* "especialidades" en su propia línea */
 
