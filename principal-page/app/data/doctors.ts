@@ -268,7 +268,7 @@ export const doctors: Doctor[] = [
   },
   {
     id:          12,
-l    name:        'Jhordy Ronaldo',
+    name:        'Jhordy Ronaldo',
     title:       'Dr',
     gender:      'M',
     specialties: ['Psiquiatría'],
