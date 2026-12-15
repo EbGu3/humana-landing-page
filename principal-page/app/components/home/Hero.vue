@@ -84,11 +84,11 @@ const fullTitle         = title.map(segment => segment.text).join('').replace(/\
   position:        relative;
   z-index:         1;
   display:         flex;
-  flex:            0 0 58%;
+  flex:            0 0 50%; /* hasta donde empieza el video, para que el texto nunca quede debajo de él */
   flex-direction:  column;
   justify-content: center;
   box-sizing:      border-box;
-  padding:         48px 24px 72px clamp(24px, 6vw, 96px);
+  padding:         48px clamp(24px, 4vw, 64px) 72px clamp(24px, 6vw, 96px);
 }
 
 .eyebrow {
@@ -111,6 +111,7 @@ const fullTitle         = title.map(segment => segment.text).join('').replace(/\
 
 .title {
   margin:      0 0 32px;
+  font-size:   clamp(26px, 3.1vw, 62px);
   color:       var(--primary);
   font-family: 'Playfair Display', serif;
   font-weight: 600;
@@ -233,7 +234,7 @@ const fullTitle         = title.map(segment => segment.text).join('').replace(/\
 @media (max-width: 900px) {
   .hero    { flex-direction: column; min-height: 0; }
   .content { flex: 1; align-items: center; padding: 32px 20px 48px; text-align: center; }
-  .media   { display: none; } /* en móvil no se muestra el video */
+  .media   { display: none; }
   .scroll  { display: none; }
 
   .eyebrow { justify-content: center; }
