@@ -288,11 +288,20 @@ a.row:hover {
   }
 
   .col-social .row  {
+    box-sizing:      border-box; /* el tamaño no cambia aunque el hover agregue relleno */
     justify-content: center;
     width:           46px;
     height:          46px;
     border:          1px solid rgba(255, 255, 255, .7);
     border-radius:   50%;
+    transition:      transform .2s, background-color .2s;
+  }
+
+  /* redes: al pasar el mouse solo suben y cambian de color, sin crecer */
+  .col-social a.row:hover {
+    padding:    0;
+    background: var(--tertiary);
+    transform:  translateY(-4px);
   }
   .col-social .label {
     position: absolute;
