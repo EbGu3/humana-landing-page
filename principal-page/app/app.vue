@@ -7,6 +7,7 @@ import '~/assets/css/colors.css'
     <NuxtRouteAnnouncer />
     <LayoutHeader />
     <NuxtPage />
+    <LayoutFooter />
   </div>
 </template>
 
