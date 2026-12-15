@@ -12,6 +12,7 @@ useSeoMeta({
     </div>
     <HomeSpecialties />
     <HomeTestimonials />
+    <HomeJourney />
   </main>
 </template>
 
