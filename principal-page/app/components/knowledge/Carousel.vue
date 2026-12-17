@@ -4,12 +4,37 @@ import { knowledge, publications } from '~/data/knowledge'
 const { activeIndex, direction, next, previous, select, onPointerDown, onPointerUp, onPointerCancel } = useCarousel(publications.length)
 
 const active = computed(() => publications[activeIndex.value]!)
+
+// ───────── móvil: tira de tarjetas que se desliza con el dedo (igual que los testimonios) ─────────
+const track = ref<HTMLElement>()
+
+const isMobile = () => window.matchMedia('(max-width: 900px)').matches
+
+// en móvil el deslizamiento lo hace la tira; el gesto del escritorio no debe cambiar el libro otra vez
+const pointerDown   = (event: PointerEvent) => { if (!isMobile()) onPointerDown(event) }
+const pointerUp     = (event: PointerEvent) => { if (!isMobile()) onPointerUp(event) }
+const pointerCancel = () => { if (!isMobile()) onPointerCancel() }
+
+// distancia entre el inicio de una tarjeta y el de la siguiente
+const slideStep = () => {
+  const [first, second] = Array.from(track.value?.children ?? []) as HTMLElement[]
+  return first ? (second ? second.offsetLeft - first.offsetLeft : first.offsetWidth) : 1
+}
+
+const onTrackScroll = () => {
+  if (!track.value) return
+
+  const index = Math.round(track.value.scrollLeft / slideStep())
+  activeIndex.value = Math.min(Math.max(index, 0), publications.length - 1)
+}
+
+const scrollToSlide = (index: number) => track.value?.scrollTo({ left: index * slideStep(), behavior: 'smooth' })
 </script>
 
 <template>
   <section
     id="conocimiento" class="knowledge" aria-roledescription="carrusel" aria-label="Investigación científica"
-    @pointerdown="onPointerDown" @pointerup="onPointerUp" @pointercancel="onPointerCancel"
+    @pointerdown="pointerDown" @pointerup="pointerUp" @pointercancel="pointerCancel"
     @keydown.left="previous" @keydown.right="next"
   >
     <div class="heading">
@@ -51,6 +76,30 @@ const active = computed(() => publications[activeIndex.value]!)
         <img v-if="active.image" :key="active.id" :src="active.image" :alt="active.title" class="cover" draggable="false">
         <div v-else :key="active.id" class="cover placeholder">[IMAGEN]</div>
       </Transition>
+    </div>
+
+    <!-- móvil: todos en una tira que se desliza -->
+    <div ref="track" class="track" @scroll.passive="onTrackScroll">
+      <article v-for="item in publications" :key="item.id" class="slide">
+        <img v-if="item.image" :src="item.image" :alt="item.title" class="slide-cover" draggable="false">
+        <div v-else class="slide-cover placeholder">[IMAGEN]</div>
+
+        <h2 class="slide-name">{{ item.title }}</h2>
+        <a v-if="item.file" :href="item.file" target="_blank" rel="noopener" class="download">{{ knowledge.button }}</a>
+      </article>
+    </div>
+
+    <div class="mobile-nav">
+      <p class="hint">Desliza para ver el siguiente</p>
+
+      <div class="dots">
+        <button
+          v-for="(item, index) in publications" :key="item.id"
+          type="button" class="dot" :class="{ active: index === activeIndex }"
+          :aria-label="`Ver ${index + 1}`" :aria-current="index === activeIndex"
+          @click="scrollToSlide(index)"
+        />
+      </div>
     </div>
   </section>
 </template>
@@ -222,23 +271,75 @@ const active = computed(() => publications[activeIndex.value]!)
 .next-leave-to, .prev-enter-from { opacity: 0; transform: translateX(-40px); }
 .fade-enter-from, .fade-leave-to { opacity: 0; }
 
+/* la tira y su navegación solo existen en móvil */
+.track, .mobile-nav { display: none; }
+
 @media (max-width: 900px) {
-  /* en móvil: título, imagen, nombre del archivo, botón y controles en una sola columna */
   .knowledge {
     display:        flex;
     flex-direction: column;
+    gap:            20px;
+    justify-content: center;
     min-height:     calc(100svh - 89px);
-    padding:        32px 20px;
+    padding:        32px 0 28px;
+    text-align:     center;
   }
 
-  .heading, .info, .footer { padding: 0; }
-  .heading { order: 1; }
-  .media   { order: 2; width: 100%; aspect-ratio: 4 / 3; margin: 8px 0 20px; }
-  .info    { order: 3; min-height: 0; }
-  .footer  { order: 4; margin-top: 12px; padding-bottom: 0; }
+  .info, .footer, .media { display: none; }
 
-  .cover       { object-position: center; }
-  .download    { justify-content: center; width: 100%; }
+  .heading         { padding: 0 20px; }
+  .eyebrow         { justify-content: center; margin: 0 0 8px; }
+  .eyebrow::after  { width: 28px; height: 1px; background: currentColor; content: ''; }
+  .title           { margin: 0; font-size: clamp(30px, 8.5vw, 40px); }
+  .accent          { display: block; } /* "científica" en su propia línea */
+
+  /* tira de tarjetas: una por pantalla, se pasa deslizando */
+  .track {
+    display:                    flex;
+    overflow-x:                 auto;
+    scroll-snap-type:           x mandatory;
+    scrollbar-width:            none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .track::-webkit-scrollbar { display: none; }
+
+  .slide {
+    display:          flex;
+    flex:             0 0 100%;
+    flex-direction:   column;
+    align-items:      flex-start;
+    gap:              12px;
+    box-sizing:       border-box;
+    padding:          0 20px;
+    text-align:       left;
+    scroll-snap-align: start;
+    scroll-snap-stop: always; /* una sola a la vez: no se salta ninguna al deslizar fuerte */
+  }
+
+  .slide-cover {
+    width:         100%;
+    height:        clamp(260px, calc(100svh - 89px - 380px), 480px); /* llena el alto disponible */
+    border-radius: 16px;
+    object-fit:    cover;
+    user-select:   none;
+    background:    linear-gradient(135deg, #f7f4f9, #eef6fa);
+  }
+
+  .slide-cover.placeholder { position: static; border: 2px dashed #c5bed3; box-sizing: border-box; }
+
+  .slide-name {
+    margin:      0;
+    color:       var(--primary);
+    font-family: 'Playfair Display', serif;
+    font-size:   22px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .mobile-nav { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .hint       { margin: 0; color: var(--primary); font-size: 13px; }
+  .dots       { display: flex; align-items: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
