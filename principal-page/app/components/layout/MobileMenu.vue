@@ -8,8 +8,8 @@ const route       = useRoute()
 const dialog      = useTemplateRef<HTMLDialogElement>('dialog')
 const openSection = ref<Section | null>(null)
 
-const specialties = tabs[0]!.items
-const aboutLinks  = tabs[1]!.items
+const specialties = tabs.find(tab => tab.label === 'Especialistas')!.items
+const aboutLinks  = tabs.find(tab => tab.label === 'Nosotros')!.items
 const infoLinks   = infoTabs.flatMap(tab => tab.items)
 
 // showModal() da gratis el cierre con Esc y mantiene el foco dentro del menú
@@ -51,23 +51,6 @@ const close = () => emit('close')
           </li>
 
           <li>
-            <button type="button" class="row" :aria-expanded="openSection === 'especialistas'" @click="toggle('especialistas')">
-              <span class="badge">
-                <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 3.5a4 4 0 0 1 0 7.5M18 14.5a6 6 0 0 1 4 5.5v1" /></svg>
-              </span>
-              <span>Especialistas</span>
-              <span class="chevron">
-                <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
-              </span>
-            </button>
-            <ul v-if="openSection === 'especialistas'" class="sublist">
-              <li v-for="item in specialties" :key="item.id">
-                <NuxtLink to="/#especialidades" class="sublink" @click="close">{{ item.label }}</NuxtLink>
-              </li>
-            </ul>
-          </li>
-
-          <li>
             <button type="button" class="row" :aria-expanded="openSection === 'nosotros'" @click="toggle('nosotros')">
               <span class="badge">
                 <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 20s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.2-8 11-8 11z" /></svg>
@@ -80,6 +63,23 @@ const close = () => emit('close')
             <ul v-if="openSection === 'nosotros'" class="sublist">
               <li v-for="item in aboutLinks" :key="item.id">
                 <NuxtLink :to="item.link || '#'" class="sublink" @click="close">{{ item.label }}</NuxtLink>
+              </li>
+            </ul>
+          </li>
+
+          <li>
+            <button type="button" class="row" :aria-expanded="openSection === 'especialistas'" @click="toggle('especialistas')">
+              <span class="badge">
+                <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 3.5a4 4 0 0 1 0 7.5M18 14.5a6 6 0 0 1 4 5.5v1" /></svg>
+              </span>
+              <span>Especialistas</span>
+              <span class="chevron">
+                <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+              </span>
+            </button>
+            <ul v-if="openSection === 'especialistas'" class="sublist">
+              <li v-for="item in specialties" :key="item.id">
+                <NuxtLink to="/#especialidades" class="sublink" @click="close">{{ item.label }}</NuxtLink>
               </li>
             </ul>
           </li>

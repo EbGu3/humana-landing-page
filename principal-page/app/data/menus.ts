@@ -24,6 +24,26 @@ export interface MenuTab {
 export const tabs: MenuTab[] =
                     [
                       {
+                        label: 'Nosotros',
+                        items:
+                        [
+                            {
+                              id:     1,
+                              label:  'Quiénes somos',
+                              image:  equipoImage,
+                              detail: 'Centro de diagnóstico y tratamiento de enfermedades cerebrales',
+                              link:   '/nosotros'
+                            },
+                            {
+                              id:     2,
+                              label:  'Qué hacemos por usted',
+                              image:  tumorCerebralImage,
+                              detail: 'Brindamos servicios médicos de salud eficiente y humanitario',
+                              link:   '/nosotros#que-hacemos'
+                            }
+                        ],
+                      },
+                      {
                         label: 'Especialistas',
                         items:
                         [
@@ -62,26 +82,6 @@ export const tabs: MenuTab[] =
                               label:  'Psicocirugía',
                               image:  psicocirugiaImage,
                               detail: 'Tratamientos especializados para trastornos neurológicos complejos.'
-                            }
-                        ],
-                      },
-                      {
-                        label: 'Nosotros',
-                        items:
-                        [
-                            {
-                              id:     1,
-                              label:  'Quiénes somos',
-                              image:  equipoImage,
-                              detail: 'Centro de diagnóstico y tratamiento de enfermedades cerebrales',
-                              link:   '/nosotros'
-                            },
-                            {
-                              id:     2,
-                              label:  'Qué hacemos por usted',
-                              image:  tumorCerebralImage,
-                              detail: 'Brindamos servicios médicos de salud eficiente y humanitario',
-                              link:   '/nosotros#que-hacemos'
                             }
                         ],
                       }
