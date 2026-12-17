@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { tabs, infoTabs, aboutLinks } from '~/data/menus'
+import { tabs, infoTabs } from '~/data/menus'
 
 type Section = 'especialistas' | 'nosotros' | 'informacion'
 
@@ -9,6 +9,7 @@ const dialog      = useTemplateRef<HTMLDialogElement>('dialog')
 const openSection = ref<Section | null>(null)
 
 const specialties = tabs[0]!.items
+const aboutLinks  = tabs[1]!.items
 const infoLinks   = infoTabs.flatMap(tab => tab.items)
 
 // showModal() da gratis el cierre con Esc y mantiene el foco dentro del menú
@@ -77,8 +78,8 @@ const close = () => emit('close')
               </span>
             </button>
             <ul v-if="openSection === 'nosotros'" class="sublist">
-              <li v-for="label in aboutLinks" :key="label">
-                <NuxtLink to="/#nosotros" class="sublink" @click="close">{{ label }}</NuxtLink>
+              <li v-for="item in aboutLinks" :key="item.id">
+                <NuxtLink :to="item.link || '#'" class="sublink" @click="close">{{ item.label }}</NuxtLink>
               </li>
             </ul>
           </li>
@@ -95,7 +96,7 @@ const close = () => emit('close')
             </button>
             <ul v-if="openSection === 'informacion'" class="sublist">
               <li v-for="item in infoLinks" :key="item.id">
-                <NuxtLink :to="item.link ?? '#'" class="sublink" @click="close">{{ item.label }}</NuxtLink>
+                <NuxtLink :to="item.link || '#'" class="sublink" @click="close">{{ item.label }}</NuxtLink>
               </li>
             </ul>
           </li>

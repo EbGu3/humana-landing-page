@@ -67,16 +67,25 @@ export const tabs: MenuTab[] =
                       },
                       {
                         label: 'Nosotros',
-                        items: [],
+                        items:
+                        [
+                            {
+                              id:     1,
+                              label:  'Quiénes somos',
+                              image:  equipoImage,
+                              detail: 'Centro de diagnóstico y tratamiento de enfermedades cerebrales',
+                              link:   '/nosotros'
+                            },
+                            {
+                              id:     2,
+                              label:  'Qué hacemos por usted',
+                              image:  tumorCerebralImage,
+                              detail: 'Brindamos servicios médicos de salud eficiente y humanitario',
+                              link:   '/nosotros#que-hacemos'
+                            }
+                        ],
                       }
                     ]
-
-// Opciones de "Nosotros" en el menú móvil
-export const aboutLinks: string[] = [
-  'Quiénes somos',
-  'Qué hacemos por usted',
-  'Recurso quirúrgico'
-]
 
 // Menú "Información"
 export const infoTabs: MenuTab[] = [
