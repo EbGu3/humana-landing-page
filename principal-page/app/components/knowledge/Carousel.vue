@@ -49,7 +49,10 @@ const scrollToSlide = (index: number) => track.value?.scrollTo({ left: index * s
     </div>
 
     <div class="footer">
-      <a v-if="active.file" :href="active.file" target="_blank" rel="noopener" class="download">{{ knowledge.button }}</a>
+      <div class="actions">
+        <a v-if="active.file" :href="active.file" target="_blank" rel="noopener" class="download">{{ knowledge.button }}</a>
+        <a :href="knowledge.othersLink || undefined" target="_blank" rel="noopener" class="others">{{ knowledge.othersButton }}</a>
+      </div>
 
       <div class="controls">
         <button type="button" class="arrow" aria-label="Anterior" @click="previous">
@@ -85,7 +88,10 @@ const scrollToSlide = (index: number) => track.value?.scrollTo({ left: index * s
         <div v-else class="slide-cover placeholder">[IMAGEN]</div>
 
         <h2 class="slide-name">{{ item.title }}</h2>
-        <a v-if="item.file" :href="item.file" target="_blank" rel="noopener" class="download">{{ knowledge.button }}</a>
+        <div class="actions">
+          <a v-if="item.file" :href="item.file" target="_blank" rel="noopener" class="download">{{ knowledge.button }}</a>
+          <a :href="knowledge.othersLink || undefined" target="_blank" rel="noopener" class="others">{{ knowledge.othersButton }}</a>
+        </div>
       </article>
     </div>
 
@@ -175,6 +181,28 @@ const scrollToSlide = (index: number) => track.value?.scrollTo({ left: index * s
 }
 
 .download:hover { background: var(--primary); transform: translateY(-2px); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* botón morado de contorno, para otros artículos */
+.others {
+  box-sizing:      border-box;
+  display:         inline-flex;
+  align-items:     center;
+  min-height:      44px;
+  padding:         0 26px;
+  border:          1.5px solid var(--primary);
+  border-radius:   999px;
+  color:           var(--primary);
+  font-size:       13px;
+  font-weight:     600;
+  letter-spacing:  .06em;
+  text-decoration: none;
+  text-transform:  uppercase;
+  transition:      transform .2s, background-color .2s, color .2s;
+}
+
+.others:hover { background: var(--primary); color: #fff; transform: translateY(-2px); }
 
 .controls {
   display:     flex;
@@ -319,7 +347,7 @@ const scrollToSlide = (index: number) => track.value?.scrollTo({ left: index * s
 
   .slide-cover {
     width:         100%;
-    height:        clamp(260px, calc(100svh - 89px - 380px), 480px); /* llena el alto disponible */
+    height:        clamp(220px, calc(100svh - 89px - 450px), 480px); /* llena el alto disponible */
     border-radius: 16px;
     object-fit:    cover;
     user-select:   none;
@@ -327,6 +355,11 @@ const scrollToSlide = (index: number) => track.value?.scrollTo({ left: index * s
   }
 
   .slide-cover.placeholder { position: static; border: 2px dashed #c5bed3; box-sizing: border-box; }
+
+  /* en móvil los botones van centrados, uno debajo del otro y del mismo ancho (igual que en el inicio) */
+  .actions   { flex-direction: column; align-self: center; width: 86%; max-width: 320px; }
+  .download,
+  .others    { justify-content: center; min-height: 52px; font-size: 15px; }
 
   .slide-name {
     margin:      0;

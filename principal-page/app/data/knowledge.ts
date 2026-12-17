@@ -14,10 +14,12 @@ export interface Publication {
 }
 
 export const knowledge = {
-  eyebrow: 'Conocimiento',
-  title:   'Investigación',
-  accent:  'científica',
-  button:  'Descargar archivo'
+  eyebrow:      'Conocimiento',
+  title:        'Investigación',
+  accent:       'científica',
+  button:       'Descargar archivo',
+  othersButton: 'Otros artículos',
+  othersLink:   'https://drive.google.com/drive/folders/1bzfn4KZiQMrS8vkgQEotRJdf4qiA6Pv2'
 }
 
 export const publications: Publication[] = [
