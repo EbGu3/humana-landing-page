@@ -9,7 +9,7 @@ const dialog      = useTemplateRef<HTMLDialogElement>('dialog')
 const openSection = ref<Section | null>(null)
 
 const specialties = tabs[0]!.items
-const infoLinks   = infoTabs[0]!.items
+const infoLinks   = infoTabs.flatMap(tab => tab.items)
 
 // showModal() da gratis el cierre con Esc y mantiene el foco dentro del menú
 onMounted(() => dialog.value?.showModal())
