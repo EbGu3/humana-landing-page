@@ -51,7 +51,8 @@ export const tabs: MenuTab[] =
                               id:     1,
                               label:  'Epilepsia',
                               image:  epilepsiaImage,
-                              detail: 'Diagnóstico integral y tratamiento personalizado para los trastornos convulsivos.'
+                              detail: 'Diagnóstico integral y tratamiento personalizado para los trastornos convulsivos.',
+                              link:   '/epilepsia'
                             },
                             {
                               id:     2,
