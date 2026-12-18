@@ -3,7 +3,7 @@ import type { AccordionContent, AccordionOption, AccordionItem } from '~/data/ep
 
 // Acordeón de opciones (se usa en "Protocolo de estudio" y en "Consejos para pacientes").
 // `reverse` invierte el lado: el título a la derecha y las opciones a la izquierda.
-const props = defineProps<{ id: string, content: AccordionContent, reverse?: boolean, tone?: boolean, next?: string, prev?: string }>()
+const props = defineProps<{ id: string, content: AccordionContent, reverse?: boolean, tone?: boolean, tall?: boolean, next?: string, prev?: string }>()
 
 const { section, armed, revealed } = useReveal()
 
@@ -16,11 +16,15 @@ const number = (index: number) => String(index + 1).padStart(2, '0')
 // títulos y párrafos de una opción (acepta `items` o el formato de un solo título y texto)
 const itemsOf = (option: AccordionOption): AccordionItem[] =>
   option.items?.filter(Boolean) ?? (option.title ? [{ title: option.title, text: option.text ?? '' }] : [])
+
+// una opción sin título ni párrafo no se abre (no lleva el "+")
+const hasContent = (option: AccordionOption) => itemsOf(option).some(item => item.title || item.text)
 </script>
 
 <template>
-  <section :id="id" ref="section" class="accordion" :class="{ reverse, tone, armed, revealed }" :aria-label="content.title">
+  <section :id="id" ref="section" class="accordion" :class="{ reverse, tone, tall, armed, revealed }" :aria-label="content.title">
     <div class="intro">
+      <p v-if="content.eyebrow" class="eyebrow font-size-text-2">{{ content.eyebrow }}</p>
       <h2 class="title font-size-text-1">{{ content.title }} <span v-if="content.accent" class="accent">{{ content.accent }}</span></h2>
       <span class="bar" aria-hidden="true" />
       <p v-if="content.text" class="text font-size-text-3">{{ content.text }}</p>
@@ -31,18 +35,19 @@ const itemsOf = (option: AccordionOption): AccordionItem[] =>
         <h3 class="option-heading">
           <button
             type="button" class="trigger"
-            :id="`${id}-opcion-${index}`" :aria-expanded="open === index" :aria-controls="`${id}-panel-${index}`"
+            :id="`${id}-opcion-${index}`" :aria-expanded="hasContent(option) ? open === index : undefined" :aria-controls="hasContent(option) ? `${id}-panel-${index}` : undefined"
+            :disabled="!hasContent(option)"
             @click="toggle(index)"
           >
             <span class="number">{{ number(index) }}</span>
             <span class="name">{{ option.name }}</span>
-            <span class="toggle" aria-hidden="true">
+            <span v-if="hasContent(option)" class="toggle" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M5 12h14" /><path class="vertical" d="M12 5v14" /></svg>
             </span>
           </button>
         </h3>
 
-        <div :id="`${id}-panel-${index}`" class="panel" role="region" :aria-labelledby="`${id}-opcion-${index}`">
+        <div v-if="hasContent(option)" :id="`${id}-panel-${index}`" class="panel" role="region" :aria-labelledby="`${id}-opcion-${index}`">
           <div class="panel-inner">
             <div v-for="(item, i) in itemsOf(option)" :key="i" class="item">
               <p v-if="item.title" class="item-title">{{ item.title }}</p>
@@ -72,10 +77,30 @@ const itemsOf = (option: AccordionOption): AccordionItem[] =>
 .accordion { overflow-x: clip; } /* que la entrada lateral no genere scroll horizontal */
 
 .accordion.tone { background: var(--tone); }
+.accordion.tall { min-height: max(620px, calc(100dvh - 143px)); } /* ocupa toda la pantalla */
 
 /* invertido: el título a la derecha y las opciones a la izquierda */
 .accordion.reverse { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .reverse .intro    { order: 2; }
+
+/* texto pequeño sobre el título (igual que en las portadas) */
+.eyebrow {
+  display:        flex;
+  align-items:    center;
+  gap:            12px;
+  margin:         0 0 20px;
+  color:          var(--secondary);
+  font-weight:    600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  width:      28px;
+  height:     1px;
+  background: currentColor;
+  content:    '';
+}
 
 .title {
   margin:      0 0 16px;
@@ -149,6 +174,8 @@ const itemsOf = (option: AccordionOption): AccordionItem[] =>
   transition:      background-color .2s, color .2s;
 }
 
+.trigger:disabled { cursor: default; }
+
 .trigger:hover .toggle { background: var(--primary); color: #fff; }
 
 .toggle svg {
@@ -194,10 +221,12 @@ const itemsOf = (option: AccordionOption): AccordionItem[] =>
 }
 
 @media (max-width: 900px) {
-  .accordion, .accordion.reverse { grid-template-columns: 1fr; gap: 32px; min-height: 0; padding: 40px 20px 48px; }
+  .accordion, .accordion.reverse, .accordion.tall { grid-template-columns: 1fr; gap: 32px; min-height: 0; padding: 40px 20px 48px; }
   .reverse .intro { order: 0; } /* en móvil el título siempre va arriba */
 
   .intro  { text-align: center; }
+  .eyebrow         { justify-content: center; margin: 0 0 12px; }
+  .eyebrow::after  { width: 28px; height: 1px; background: currentColor; content: ''; }
   .title  { font-size: clamp(30px, 8.5vw, 40px); }
   .bar    { margin: 0 auto 20px; }
   .text   { max-width: none; margin: 0 auto; }

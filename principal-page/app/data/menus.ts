@@ -65,7 +65,8 @@ export const tabs: MenuTab[] =
                               id:     3,
                               label:  'Parkinson',
                               image:  parkinsonImage,
-                              detail: 'Atención avanzada para trastornos del movimiento para mejorar la calidad de vida.'
+                              detail: 'Atención avanzada para trastornos del movimiento para mejorar la calidad de vida.',
+                              link:   '/parkinson'
                             },
                             {
                               id:     4,
