@@ -9,14 +9,14 @@ interface CasesContent {
   text?:   string[]
 }
 
-defineProps<{ id: string, content: CasesContent, plain?: boolean, reverse?: boolean, next?: string, prev?: string }>()
+defineProps<{ id: string, content: CasesContent, plain?: boolean, reverse?: boolean, next?: string, prev?: string, tall?: boolean }>()
 
 const { section, armed, revealed } = useReveal()
 const number = (index: number) => String(index + 1).padStart(2, '0')
 </script>
 
 <template>
-  <section :id="id" ref="section" class="cases-section" :class="{ armed, revealed, plain, reverse }" :aria-label="content.title">
+  <section :id="id" ref="section" class="cases-section" :class="{ armed, revealed, plain, reverse, tall }" :aria-label="content.title">
     <div class="intro">
       <h2 class="title font-size-text-1">{{ content.title }} <span v-if="content.accent" class="accent">{{ content.accent }}</span></h2>
       <span class="bar" aria-hidden="true" />
@@ -134,6 +134,9 @@ const number = (index: number) => String(index + 1).padStart(2, '0')
   .lead { text-align: center; }
 }
 
+/* alta: ocupa toda la pantalla bajo el header */
+.cases-section.tall { min-height: max(520px, calc(100dvh - 143px)); }
+
 .cases-section.plain {
   background: #fff;
 }
@@ -147,6 +150,7 @@ const number = (index: number) => String(index + 1).padStart(2, '0')
 @keyframes from-right { from { opacity: 0; transform: translateX(60px); } }
 
 @media (max-width: 900px) {
+  .cases-section.tall { min-height: 0; }
   .cases-section.reverse { grid-template-columns: 1fr; }
   .cases-section.reverse .intro,
   .cases-section.reverse .cases { grid-column: auto; grid-row: auto; }
