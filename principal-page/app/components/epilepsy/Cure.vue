@@ -22,6 +22,7 @@ const { section, armed, revealed } = useReveal()
         <a :href="whatsappUrl" target="_blank" rel="noopener" class="btn">{{ cure.button }}</a>
       </div>
     </div>
+    <SpecialtyScrollArrow next="#protocolo" />
   </section>
 </template>
 

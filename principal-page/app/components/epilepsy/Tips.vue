@@ -3,5 +3,5 @@ import { tips } from '~/data/epilepsy'
 </script>
 
 <template>
-  <EpilepsyAccordion id="consejos" :content="tips" reverse />
+  <EpilepsyAccordion id="consejos" :content="tips" reverse prev="#protocolo" />
 </template>

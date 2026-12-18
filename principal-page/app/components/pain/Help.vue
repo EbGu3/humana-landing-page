@@ -3,5 +3,5 @@ import { help } from '~/data/pain'
 </script>
 
 <template>
-  <SpecialtyIntro id="ayuda" :content="help" bold-last label="Dolor intratable" />
+  <SpecialtyIntro id="ayuda" :content="help" bold-last label="Dolor intratable" next="#causas" />
 </template>

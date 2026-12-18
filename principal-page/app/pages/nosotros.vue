@@ -9,8 +9,8 @@ useSeoMeta({
 
 <template>
   <main>
-    <AboutSection :content="whoWeAre" />
-    <AboutSection id="que-hacemos" :content="whatWeDo" reverse senary />
+    <AboutSection id="quienes-somos" :content="whoWeAre" next="#que-hacemos" />
+    <AboutSection id="que-hacemos" :content="whatWeDo" reverse senary prev="#quienes-somos" />
   </main>
 </template>
 

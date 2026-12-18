@@ -8,7 +8,7 @@ interface IntroContent {
   text:    string[]
 }
 
-defineProps<{ id: string, content: IntroContent, boldLast?: boolean, label?: string }>()
+defineProps<{ id: string, content: IntroContent, boldLast?: boolean, label?: string, next?: string, prev?: string }>()
 
 const { section, armed, revealed } = useReveal()
 </script>
@@ -28,11 +28,13 @@ const { section, armed, revealed } = useReveal()
 
       <p v-for="(paragraph, index) in content.text" :key="index" class="text font-size-text-2">{{ paragraph }}</p>
     </div>
+    <SpecialtyScrollArrow :next="next" :prev="prev" />
   </section>
 </template>
 
 <style scoped>
 .intro {
+  position:   relative;
   display:               grid;
   grid-template-columns: 38% 62%;
   min-height:            max(520px, calc(100dvh - 143px)); /* llena la pantalla bajo el header */

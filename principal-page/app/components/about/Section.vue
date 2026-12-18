@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { AboutContent } from '~/data/about'
 
-defineProps<{ content: AboutContent, reverse?: boolean, senary?: boolean }>() // reverse: título a la izquierda y texto a la derecha; senary: fondo --senary
+defineProps<{ content: AboutContent, reverse?: boolean, senary?: boolean, next?: string, prev?: string }>() // reverse: título a la izquierda y texto a la derecha; senary: fondo --senary
 
 // Aparece cada vez que se llega a la sección y se reinicia cuando casi ya no se ve. Sin animación si el usuario la desactivó.
 const section  = ref<HTMLElement>()
@@ -36,11 +36,13 @@ onMounted(() => {
       <span class="bar" aria-hidden="true" />
       <p v-if="content.subtitle" class="subtitle font-size-text-2">{{ content.subtitle }}</p>
     </div>
+    <SpecialtyScrollArrow :next="next" :prev="prev" />
   </section>
 </template>
 
 <style scoped>
 .about {
+  position:              relative;
   display:               grid;
   flex:                  1 0 auto;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

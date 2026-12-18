@@ -3,7 +3,7 @@ import type { AccordionContent, AccordionOption, AccordionItem } from '~/data/ep
 
 // Acordeón de opciones (se usa en "Protocolo de estudio" y en "Consejos para pacientes").
 // `reverse` invierte el lado: el título a la derecha y las opciones a la izquierda.
-const props = defineProps<{ id: string, content: AccordionContent, reverse?: boolean, tone?: boolean }>()
+const props = defineProps<{ id: string, content: AccordionContent, reverse?: boolean, tone?: boolean, next?: string, prev?: string }>()
 
 const { section, armed, revealed } = useReveal()
 
@@ -52,11 +52,13 @@ const itemsOf = (option: AccordionOption): AccordionItem[] =>
         </div>
       </li>
     </ul>
+    <SpecialtyScrollArrow :next="next" :prev="prev" />
   </section>
 </template>
 
 <style scoped>
 .accordion {
+  position:   relative;
   display:     grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap:         clamp(32px, 6vw, 96px);

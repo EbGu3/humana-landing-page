@@ -9,7 +9,7 @@ interface CasesContent {
   text?:   string[]
 }
 
-defineProps<{ id: string, content: CasesContent, plain?: boolean, reverse?: boolean }>()
+defineProps<{ id: string, content: CasesContent, plain?: boolean, reverse?: boolean, next?: string, prev?: string }>()
 
 const { section, armed, revealed } = useReveal()
 const number = (index: number) => String(index + 1).padStart(2, '0')
@@ -33,11 +33,13 @@ const number = (index: number) => String(index + 1).padStart(2, '0')
         </li>
       </ul>
     </div>
+    <SpecialtyScrollArrow :next="next" :prev="prev" />
   </section>
 </template>
 
 <style scoped>
 .cases-section {
+  position:   relative;
   display:     grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap:         clamp(32px, 6vw, 96px);

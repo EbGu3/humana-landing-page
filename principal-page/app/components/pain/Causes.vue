@@ -3,5 +3,5 @@ import { causes } from '~/data/pain'
 </script>
 
 <template>
-  <SpecialtyCases id="causas" :content="causes" />
+  <SpecialtyCases id="causas" :content="causes" next="#tratamiento" />
 </template>

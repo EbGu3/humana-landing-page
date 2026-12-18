@@ -29,11 +29,13 @@ const { section, armed, revealed } = useReveal()
         </div>
       </li>
     </ul>
+    <SpecialtyScrollArrow next="#curarse" />
   </section>
 </template>
 
 <style scoped>
 .help {
+  position:   relative;
   display:        flex;
   flex-direction: column;
   align-items:    center;
