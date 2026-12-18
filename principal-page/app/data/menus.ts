@@ -70,7 +70,8 @@ export const tabs: MenuTab[] =
                               id:     4,
                               label:  'Cirugía de dolor intratable',
                               image:  cirugiaDolorImage,
-                              detail: 'Programas integrados de manejo del dolor adaptados a cada paciente.'
+                              detail: 'Programas integrados de manejo del dolor adaptados a cada paciente.',
+                              link:   '/dolor'
                             },
                             {
                               id:     5,
