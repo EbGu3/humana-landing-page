@@ -4,27 +4,30 @@
 interface IntroContent {
   title?:  string
   accent?: string // parte del título con degradado
+  subtitle?: string // frase destacada bajo el título (opcional)
   image?:  string // sin imagen se ve un recuadro "[IMAGEN]"
   text:    string[]
 }
 
-defineProps<{ id: string, content: IntroContent, boldLast?: boolean, label?: string, next?: string, prev?: string }>()
+defineProps<{ id: string, content: IntroContent, boldLast?: boolean, tone?: boolean, label?: string, next?: string, prev?: string }>()
 
 const { section, armed, revealed } = useReveal()
 </script>
 
 <template>
-  <section :id="id" ref="section" class="intro" :class="{ armed, revealed, 'bold-last': boldLast }" :aria-label="label || content.title">
+  <section :id="id" ref="section" class="intro" :class="{ armed, revealed, tone, 'bold-last': boldLast }" :aria-label="label || content.title || content.accent">
     <div class="media" aria-hidden="true">
       <img v-if="content.image" :src="content.image" alt="" class="cover" draggable="false">
       <div v-else class="cover placeholder">[IMAGEN]</div>
     </div>
 
     <div class="content">
-      <template v-if="content.title">
-        <h2 class="title font-size-text-1">{{ content.title }} <span v-if="content.accent" class="accent">{{ content.accent }}</span></h2>
+      <template v-if="content.title || content.accent">
+        <h2 class="title font-size-text-1">{{ content.title }}{{ content.title && content.accent ? ' ' : '' }}<span v-if="content.accent" class="accent">{{ content.accent }}</span></h2>
         <span class="bar" aria-hidden="true" />
       </template>
+
+      <p v-if="content.subtitle" class="subtitle">{{ content.subtitle }}</p>
 
       <p v-for="(paragraph, index) in content.text" :key="index" class="text font-size-text-2">{{ paragraph }}</p>
     </div>
@@ -41,6 +44,8 @@ const { section, armed, revealed } = useReveal()
   overflow:              hidden;
   background:            linear-gradient(180deg, #fff 30%, #faf8f6);
 }
+
+.intro.tone { background: var(--tone); } /* fondo --tone en lugar del degradado claro */
 
 .content {
   display:         flex;
@@ -72,6 +77,16 @@ const { section, armed, revealed } = useReveal()
   height:        2px;
   margin-bottom: 20px;
   background:    #8a5fb0;
+}
+
+.subtitle {
+  max-width:   640px;
+  margin:      0 0 20px;
+  color:       var(--secondary);
+  font-family: 'Playfair Display', serif;
+  font-size:   clamp(20px, 1.6vw, 26px);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .text { max-width: 640px; margin: 0 0 16px; color: var(--primary); font-size: 1.2em; line-height: 1.7; }
