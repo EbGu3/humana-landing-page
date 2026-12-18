@@ -346,6 +346,7 @@ onMounted(() => {
   .media { display: none; }
 
   .info     { order: 4; min-height: 130px; margin-top: auto; }
+  .detail   { margin: 0 auto 24px; } /* el texto centrado, no pegado a la izquierda */
   .controls { order: 5; justify-content: center; margin-top: 12px; }
   .counter  { flex-basis: 100%; margin: 4px 0 0; text-align: center; }
 
@@ -362,5 +363,12 @@ onMounted(() => {
   .next-enter-active, .next-leave-active,
   .prev-enter-active, .prev-leave-active,
   .fade-enter-active, .fade-leave-active { transition: none; }
+}
+
+/* tablet vertical: todo junto y centrado, sin huecos enormes entre el título y el botón */
+@media (min-width: 601px) and (max-width: 900px) {
+  .specialties { justify-content: center; }
+  .info        { min-height: 140px; margin-top: 40px; }
+  .more        { align-self: center; width: min(320px, 100%); margin-top: 40px; }
 }
 </style>

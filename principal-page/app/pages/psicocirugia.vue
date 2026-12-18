@@ -8,5 +8,7 @@ useSeoMeta({
 <template>
   <main>
     <PsychosurgerySection />
+    <PsychosurgeryHelp />
+    <PsychosurgeryCandidates />
   </main>
 </template>
