@@ -79,7 +79,7 @@ const close = () => emit('close')
             </button>
             <ul v-if="openSection === 'especialistas'" class="sublist">
               <li v-for="item in specialties" :key="item.id">
-                <NuxtLink to="/#especialidades" class="sublink" @click="close">{{ item.label }}</NuxtLink>
+                <NuxtLink :to="item.link || '/#especialidades'" class="sublink" @click="close">{{ item.label }}</NuxtLink>
               </li>
             </ul>
           </li>
