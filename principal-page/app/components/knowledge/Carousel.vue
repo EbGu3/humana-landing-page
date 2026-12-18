@@ -1,9 +1,26 @@
 <script setup lang="ts">
 import { knowledge, publications } from '~/data/knowledge'
 
-const { activeIndex, direction, next, previous, select, onPointerDown, onPointerUp, onPointerCancel } = useCarousel(publications.length)
+// Carrusel de archivos/tratamientos. Sin props muestra la investigación científica (/conocimiento);
+// con `content` e `items` se reutiliza en otras páginas. Los botones solo salen si `content` los trae.
+interface CarouselItem { id: number, title: string, text?: string, file?: string, image?: string }
+interface CarouselContent { eyebrow: string, title: string, accent?: string, button?: string, othersButton?: string, othersLink?: string }
 
-const active = computed(() => publications[activeIndex.value]!)
+const props = withDefaults(defineProps<{
+  id?:      string
+  content?: CarouselContent
+  items?:   CarouselItem[]
+  tag?:     'h1' | 'h2'
+  nextId?:  string // sección a la que baja la flecha
+  prevId?:  string // sección a la que sube la flecha (si no hay `nextId`)
+}>(), { id: 'conocimiento', content: () => knowledge, items: () => publications, tag: 'h1', nextId: undefined, prevId: undefined })
+
+const nameTag       = computed(() => props.tag === 'h1' ? 'h2' : 'h3')
+const hasActions    = computed(() => Boolean(props.content.button || props.content.othersButton))
+
+const { activeIndex, direction, next, previous, select, onPointerDown, onPointerUp, onPointerCancel } = useCarousel(props.items.length)
+
+const active = computed(() => props.items[activeIndex.value]!)
 
 // ───────── móvil: tira de tarjetas que se desliza con el dedo (igual que los testimonios) ─────────
 const track = ref<HTMLElement>()
@@ -25,7 +42,7 @@ const onTrackScroll = () => {
   if (!track.value) return
 
   const index = Math.round(track.value.scrollLeft / slideStep())
-  activeIndex.value = Math.min(Math.max(index, 0), publications.length - 1)
+  activeIndex.value = Math.min(Math.max(index, 0), props.items.length - 1)
 }
 
 const scrollToSlide = (index: number) => track.value?.scrollTo({ left: index * slideStep(), behavior: 'smooth' })
@@ -33,25 +50,28 @@ const scrollToSlide = (index: number) => track.value?.scrollTo({ left: index * s
 
 <template>
   <section
-    id="conocimiento" class="knowledge" aria-roledescription="carrusel" aria-label="Investigación científica"
+    :id="id" class="knowledge" aria-roledescription="carrusel" :aria-label="[content.title, content.accent].filter(Boolean).join(' ')"
     @pointerdown="pointerDown" @pointerup="pointerUp" @pointercancel="pointerCancel"
     @keydown.left="previous" @keydown.right="next"
   >
     <div class="heading">
-      <p class="eyebrow font-size-text-2">{{ knowledge.eyebrow }}</p>
-      <h1 class="title font-size-text-1">{{ knowledge.title }} <span class="accent">{{ knowledge.accent }}</span></h1>
+      <p class="eyebrow font-size-text-2">{{ content.eyebrow }}</p>
+      <component :is="tag" class="title font-size-text-1">{{ content.title }} <span v-if="content.accent" class="accent">{{ content.accent }}</span></component>
     </div>
 
     <div class="info" aria-live="polite">
       <Transition :name="direction" mode="out-in">
-        <h2 :key="active.id" class="name">{{ active.title }}</h2>
+        <div :key="active.id">
+          <component :is="nameTag" class="name" :class="{ big: active.text }">{{ active.title }}</component>
+          <p v-if="active.text" class="text font-size-text-2">{{ active.text }}</p>
+        </div>
       </Transition>
     </div>
 
     <div class="footer">
-      <div class="actions">
-        <a v-if="active.file" :href="active.file" target="_blank" rel="noopener" class="download">{{ knowledge.button }}</a>
-        <a :href="knowledge.othersLink || undefined" target="_blank" rel="noopener" class="others">{{ knowledge.othersButton }}</a>
+      <div v-if="hasActions" class="actions">
+        <a v-if="active.file && content.button" :href="active.file" target="_blank" rel="noopener" class="download">{{ content.button }}</a>
+        <a v-if="content.othersButton" :href="content.othersLink || undefined" target="_blank" rel="noopener" class="others">{{ content.othersButton }}</a>
       </div>
 
       <div class="controls">
@@ -60,7 +80,7 @@ const scrollToSlide = (index: number) => track.value?.scrollTo({ left: index * s
         </button>
 
         <button
-          v-for="(item, index) in publications" :key="item.id"
+          v-for="(item, index) in items" :key="item.id"
           type="button" class="dot" :class="{ active: index === activeIndex }"
           :aria-label="`Ver ${index + 1}`" :aria-current="index === activeIndex"
           @click="select(index)"
@@ -70,7 +90,7 @@ const scrollToSlide = (index: number) => track.value?.scrollTo({ left: index * s
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
         </button>
 
-        <span class="counter">{{ activeIndex + 1 }} de {{ publications.length }}</span>
+        <span class="counter">{{ activeIndex + 1 }} de {{ items.length }}</span>
       </div>
     </div>
 
@@ -83,14 +103,15 @@ const scrollToSlide = (index: number) => track.value?.scrollTo({ left: index * s
 
     <!-- móvil: todos en una tira que se desliza -->
     <div ref="track" class="track" @scroll.passive="onTrackScroll">
-      <article v-for="item in publications" :key="item.id" class="slide">
+      <article v-for="item in items" :key="item.id" class="slide">
         <img v-if="item.image" :src="item.image" :alt="item.title" class="slide-cover" draggable="false">
         <div v-else class="slide-cover placeholder">[IMAGEN]</div>
 
-        <h2 class="slide-name">{{ item.title }}</h2>
-        <div class="actions">
-          <a v-if="item.file" :href="item.file" target="_blank" rel="noopener" class="download">{{ knowledge.button }}</a>
-          <a :href="knowledge.othersLink || undefined" target="_blank" rel="noopener" class="others">{{ knowledge.othersButton }}</a>
+        <component :is="nameTag" class="slide-name" :class="{ big: item.text }">{{ item.title }}</component>
+        <p v-if="item.text" class="slide-text">{{ item.text }}</p>
+        <div v-if="hasActions" class="actions">
+          <a v-if="item.file && content.button" :href="item.file" target="_blank" rel="noopener" class="download">{{ content.button }}</a>
+          <a v-if="content.othersButton" :href="content.othersLink || undefined" target="_blank" rel="noopener" class="others">{{ content.othersButton }}</a>
         </div>
       </article>
     </div>
@@ -100,18 +121,21 @@ const scrollToSlide = (index: number) => track.value?.scrollTo({ left: index * s
 
       <div class="dots">
         <button
-          v-for="(item, index) in publications" :key="item.id"
+          v-for="(item, index) in items" :key="item.id"
           type="button" class="dot" :class="{ active: index === activeIndex }"
           :aria-label="`Ver ${index + 1}`" :aria-current="index === activeIndex"
           @click="scrollToSlide(index)"
         />
       </div>
     </div>
+
+    <SpecialtyScrollArrow :next="nextId" :prev="prevId" />
   </section>
 </template>
 
 <style scoped>
 .knowledge {
+  position:              relative;
   display:               grid;
   flex:                  1;
   grid-template-columns: 55% 45%;
@@ -167,6 +191,8 @@ const scrollToSlide = (index: number) => track.value?.scrollTo({ left: index * s
   -webkit-text-fill-color: transparent;
 }
 .name   { max-width: 560px; margin: 0 0 12px; font-size: 28px; }
+.name.big { font-size: 40px; max-width: 640px; }
+.text   { max-width: 640px; margin: 0; color: var(--primary); line-height: 1.7; text-align: justify; }
 
 .download {
   box-sizing:      border-box;
@@ -374,6 +400,9 @@ const scrollToSlide = (index: number) => track.value?.scrollTo({ left: index * s
     font-weight: 600;
     line-height: 1.25;
   }
+
+  .slide-name.big { font-size: 30px; }
+  .slide-text { margin: 0; color: var(--primary); font-size: 16px; line-height: 1.6; text-align: justify; }
 
   .mobile-nav { display: flex; flex-direction: column; align-items: center; gap: 2px; }
   .hint       { margin: 0; color: var(--primary); font-size: 13px; }

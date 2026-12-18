@@ -79,7 +79,8 @@ export const tabs: MenuTab[] =
                               id:     5,
                               label:  'Tumores cerebrales',
                               image:  tumorCerebralImage,
-                              detail: 'Neurooncología de vanguardia con experiencia multidisciplinaria.'
+                              detail: 'Neurooncología de vanguardia con experiencia multidisciplinaria.',
+                              link:   '/tumores'
                             },
                             {
                               id:     6,

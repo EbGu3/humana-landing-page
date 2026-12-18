@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Sección centrada: título con degradado, línea y uno o más párrafos (fondo --tone).
 interface StatementContent {
-  title:   string
+  title?:  string
   accent?: string   // parte del título con degradado
   text:    string[]
 }
@@ -12,8 +12,8 @@ const { section, armed, revealed } = useReveal()
 </script>
 
 <template>
-  <section :id="id" ref="section" class="statement" :class="{ armed, revealed, plain, 'bold-last': boldLast }" :aria-label="content.title">
-    <h2 class="title font-size-text-1">{{ content.title }} <span v-if="content.accent" class="accent">{{ content.accent }}</span></h2>
+  <section :id="id" ref="section" class="statement" :class="{ armed, revealed, plain, 'bold-last': boldLast }" :aria-label="content.title || content.accent">
+    <h2 class="title font-size-text-1">{{ content.title }}{{ content.title && content.accent ? ' ' : '' }}<span v-if="content.accent" class="accent">{{ content.accent }}</span></h2>
     <span class="bar" aria-hidden="true" />
     <p v-for="(paragraph, index) in content.text" :key="index" class="text font-size-text-3">{{ paragraph }}</p>
 
