@@ -82,7 +82,8 @@ export const tabs: MenuTab[] =
                               id:     6,
                               label:  'Psicocirugía',
                               image:  psicocirugiaImage,
-                              detail: 'Tratamientos especializados para trastornos neurológicos complejos.'
+                              detail: 'Tratamientos especializados para trastornos neurológicos complejos.',
+                              link:   '/psicocirugia'
                             }
                         ],
                       }
