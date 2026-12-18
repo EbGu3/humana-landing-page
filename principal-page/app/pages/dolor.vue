@@ -8,5 +8,8 @@ useSeoMeta({
 <template>
   <main>
     <PainSection />
+    <PainHelp />
+    <PainCauses />
+    <PainTreatment />
   </main>
 </template>
