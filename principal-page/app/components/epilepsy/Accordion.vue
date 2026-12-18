@@ -5,6 +5,8 @@ import type { AccordionContent, AccordionOption, AccordionItem } from '~/data/ep
 // `reverse` invierte el lado: el título a la derecha y las opciones a la izquierda.
 const props = defineProps<{ id: string, content: AccordionContent, reverse?: boolean, tone?: boolean }>()
 
+const { section, armed, revealed } = useReveal()
+
 // opción abierta (una sola a la vez); la primera empieza abierta
 const open = ref<number | null>(0)
 
@@ -17,7 +19,7 @@ const itemsOf = (option: AccordionOption): AccordionItem[] =>
 </script>
 
 <template>
-  <section :id="id" class="accordion" :class="{ reverse, tone }" :aria-label="content.title">
+  <section :id="id" ref="section" class="accordion" :class="{ reverse, tone, armed, revealed }" :aria-label="content.title">
     <div class="intro">
       <h2 class="title font-size-text-1">{{ content.title }} <span v-if="content.accent" class="accent">{{ content.accent }}</span></h2>
       <span class="bar" aria-hidden="true" />
@@ -25,7 +27,7 @@ const itemsOf = (option: AccordionOption): AccordionItem[] =>
     </div>
 
     <ul class="options">
-      <li v-for="(option, index) in content.options" :key="index" class="option" :class="{ open: open === index }">
+      <li v-for="(option, index) in content.options" :key="index" class="option" :class="{ open: open === index }" :style="{ '--i': index }">
         <h3 class="option-heading">
           <button
             type="button" class="trigger"
@@ -64,6 +66,8 @@ const itemsOf = (option: AccordionOption): AccordionItem[] =>
   padding:     clamp(48px, 7vw, 96px) clamp(24px, 6vw, 96px);
   background:  #fff;
 }
+
+.accordion { overflow-x: clip; } /* que la entrada lateral no genere scroll horizontal */
 
 .accordion.tone { background: var(--tone); }
 
@@ -198,4 +202,19 @@ const itemsOf = (option: AccordionOption): AccordionItem[] =>
 
   .panel-inner { padding: 0 8px 0 36px; }
 }
+
+/* aparición: el título entra desde su lado y las opciones suben una tras otra */
+.armed:not(.revealed) .intro,
+.armed:not(.revealed) .option { opacity: 0; }
+
+.armed .intro,
+.armed .option { transition: opacity .3s; }
+
+.revealed .intro         { animation: from-left 1s cubic-bezier(.22, 1, .36, 1) backwards; }
+.revealed.reverse .intro { animation-name: from-right; }
+.revealed .option        { animation: rise .7s cubic-bezier(.22, 1, .36, 1) calc(.15s + var(--i) * .07s) backwards; }
+
+@keyframes rise       { from { opacity: 0; transform: translateY(28px); } }
+@keyframes from-left  { from { opacity: 0; transform: translateX(-60px); } }
+@keyframes from-right { from { opacity: 0; transform: translateX(60px); } }
 </style>

@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { epilepsy     } from '~/data/epilepsy'
 import { whatsappUrl  } from '~/data/contact'
+
+const { section, armed, revealed } = useReveal()
 </script>
 
 <template>
-  <section id="epilepsia" class="epilepsy" aria-label="Epilepsia">
+  <section id="epilepsia" ref="section" class="epilepsy" :class="{ armed, revealed }" aria-label="Epilepsia">
     <div class="content">
       <p class="eyebrow font-size-text-2">{{ epilepsy.eyebrow }}</p>
       <h1 class="title font-size-text-1">{{ epilepsy.title }} <span class="accent">{{ epilepsy.accent() }}</span></h1>
@@ -173,4 +175,20 @@ import { whatsappUrl  } from '~/data/contact'
   .actions { flex-direction: column; width: 86%; max-width: 320px; }
   .btn     { justify-content: center; min-height: 52px; font-size: 15px; }
 }
+
+/* aparición: los textos suben uno tras otro y la imagen entra desde la derecha */
+.armed:not(.revealed) .content > *,
+.armed:not(.revealed) .media-desktop { opacity: 0; }
+
+.armed .content > *,
+.armed .media-desktop { transition: opacity .3s; }
+
+.revealed .content > *      { animation: rise .8s cubic-bezier(.22, 1, .36, 1) backwards; }
+.revealed .content > :nth-child(2) { animation-delay: .1s; }
+.revealed .content > :nth-child(3) { animation-delay: .2s; }
+.revealed .media-desktop    { animation: from-right 1s cubic-bezier(.22, 1, .36, 1) .1s backwards; }
+
+@keyframes rise       { from { opacity: 0; transform: translateY(28px); } }
+@keyframes from-left  { from { opacity: 0; transform: translateX(-60px); } }
+@keyframes from-right { from { opacity: 0; transform: translateX(60px); } }
 </style>

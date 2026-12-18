@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { help } from '~/data/epilepsy'
+
+const { section, armed, revealed } = useReveal()
 </script>
 
 <template>
-  <section id="ayuda" class="help" aria-label="Nosotros te podemos ayudar">
+  <section id="ayuda" ref="section" class="help" :class="{ armed, revealed }" aria-label="Nosotros te podemos ayudar">
     <h2 class="title font-size-text-1">{{ help.title }} <span class="accent">{{ help.accent }}</span></h2>
     <p class="subtitle font-size-text-2">{{ help.subtitle }}</p>
     <span class="bar" aria-hidden="true" />
@@ -145,4 +147,22 @@ import { help } from '~/data/epilepsy'
   .media { width: 96px; }
   .value { font-size: 44px; }
 }
+
+/* aparición: título, subtítulo, línea y texto suben uno tras otro, y luego las estadísticas */
+.help.armed:not(.revealed) > :not(.stats),
+.armed:not(.revealed) .stat { opacity: 0; }
+
+.help.armed > :not(.stats),
+.armed .stat { transition: opacity .3s; }
+
+.help.revealed > :not(.stats) { animation: rise .8s cubic-bezier(.22, 1, .36, 1) backwards; }
+.help.revealed > :nth-child(2) { animation-delay: .08s; }
+.help.revealed > :nth-child(3) { animation-delay: .16s; }
+.help.revealed > :nth-child(4) { animation-delay: .24s; }
+.revealed .stat                { animation: rise .8s cubic-bezier(.22, 1, .36, 1) .4s backwards; }
+.revealed .stat + .stat        { animation-delay: .55s; }
+
+@keyframes rise       { from { opacity: 0; transform: translateY(28px); } }
+@keyframes from-left  { from { opacity: 0; transform: translateX(-60px); } }
+@keyframes from-right { from { opacity: 0; transform: translateX(60px); } }
 </style>

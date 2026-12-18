@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { cure        } from '~/data/epilepsy'
 import { whatsappUrl } from '~/data/contact'
+
+const { section, armed, revealed } = useReveal()
 </script>
 
 <template>
-  <section id="curarse" class="cure" aria-label="La epilepsia puede curarse">
+  <section id="curarse" ref="section" class="cure" :class="{ armed, revealed }" aria-label="La epilepsia puede curarse">
     <div class="media" aria-hidden="true">
       <img v-if="cure.image" :src="cure.image" alt="" class="cover" draggable="false">
       <div v-else class="cover placeholder">[IMAGEN]</div>
@@ -121,4 +123,22 @@ import { whatsappUrl } from '~/data/contact'
   .actions { flex-direction: column; width: 86%; max-width: 320px; }
   .btn     { justify-content: center; min-height: 52px; font-size: 15px; }
 }
+
+/* aparición: la imagen entra desde la izquierda y el contenido sube uno tras otro */
+.armed:not(.revealed) .media,
+.armed:not(.revealed) .content > * { opacity: 0; }
+
+.armed .media,
+.armed .content > * { transition: opacity .3s; }
+
+.revealed .media            { animation: from-left 1s cubic-bezier(.22, 1, .36, 1) backwards; }
+.revealed .content > *      { animation: rise .8s cubic-bezier(.22, 1, .36, 1) .15s backwards; }
+.revealed .content > :nth-child(2) { animation-delay: .23s; }
+.revealed .content > :nth-child(3) { animation-delay: .31s; }
+.revealed .content > :nth-child(4) { animation-delay: .39s; }
+.revealed .content > :nth-child(5) { animation-delay: .47s; }
+
+@keyframes rise       { from { opacity: 0; transform: translateY(28px); } }
+@keyframes from-left  { from { opacity: 0; transform: translateX(-60px); } }
+@keyframes from-right { from { opacity: 0; transform: translateX(60px); } }
 </style>
