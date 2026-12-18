@@ -160,7 +160,12 @@ const scrollToSlide = (index: number) => track.value?.scrollTo({ left: index * s
 }
 
 .title  { margin: 0 0 20px; }
-.accent { color: #8a5fb0; }
+.accent {
+  background:              linear-gradient(90deg, #8a5fb0, var(--secondary));
+  background-clip:         text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 .name   { max-width: 560px; margin: 0 0 12px; font-size: 28px; }
 
 .download {
