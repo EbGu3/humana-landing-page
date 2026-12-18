@@ -58,7 +58,8 @@ export const tabs: MenuTab[] =
                               id:     2,
                               label:  'Columna vertebral',
                               image:  columnaVertebralImage,
-                              detail: 'Cirugía avanzada para aliviar el dolor y mejorar la movilidad.'
+                              detail: 'Cirugía avanzada para aliviar el dolor y mejorar la movilidad.',
+                              link:   '/columna'
                             },
                             {
                               id:     3,

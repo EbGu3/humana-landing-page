@@ -45,7 +45,7 @@ const itemsOf = (option: AccordionOption): AccordionItem[] =>
         <div :id="`${id}-panel-${index}`" class="panel" role="region" :aria-labelledby="`${id}-opcion-${index}`">
           <div class="panel-inner">
             <div v-for="(item, i) in itemsOf(option)" :key="i" class="item">
-              <p class="item-title">{{ item.title }}</p>
+              <p v-if="item.title" class="item-title">{{ item.title }}</p>
               <p v-if="item.text" class="item-text font-size-text-3">{{ item.text }}</p>
             </div>
           </div>
