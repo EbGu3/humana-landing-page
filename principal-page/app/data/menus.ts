@@ -44,7 +44,7 @@ export const tabs: MenuTab[] =
                         ],
                       },
                       {
-                        label: 'Especialistas',
+                        label: 'Especialidades',
                         items:
                         [
                             {

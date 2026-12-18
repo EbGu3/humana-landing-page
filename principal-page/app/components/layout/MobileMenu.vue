@@ -8,7 +8,7 @@ const route       = useRoute()
 const dialog      = useTemplateRef<HTMLDialogElement>('dialog')
 const openSection = ref<Section | null>(null)
 
-const specialties = tabs.find(tab => tab.label === 'Especialistas')!.items
+const specialties = tabs.find(tab => tab.label === 'Especialidades')!.items
 const aboutLinks  = tabs.find(tab => tab.label === 'Nosotros')!.items
 const infoLinks   = infoTabs.flatMap(tab => tab.items)
 
@@ -72,7 +72,7 @@ const close = () => emit('close')
               <span class="badge">
                 <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 3.5a4 4 0 0 1 0 7.5M18 14.5a6 6 0 0 1 4 5.5v1" /></svg>
               </span>
-              <span>Especialistas</span>
+              <span>Especialidades</span>
               <span class="chevron">
                 <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
               </span>

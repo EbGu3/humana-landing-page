@@ -54,7 +54,7 @@ const closeMenu = () => {
     <img src="~/assets/images/imagen2.png" alt="Humana" class="logo">
     <nav class="nav" aria-label="Principal">
       <NuxtLink to="/#inicio" @click="closeMenu"                      class="font-size-nav" :class="{ current: isCurrent('#inicio') }"     >Inicio     </NuxtLink>
-      <button   type="button"      @click="toggleMenu('about')"       class="font-size-nav" :aria-expanded="openMenu === 'about'" :class="{ current: !openMenu && ['/nosotros'].includes(route.path) }">Acerca de  </button>
+      <button   type="button"      @click="toggleMenu('about')"       class="font-size-nav" :aria-expanded="openMenu === 'about'" :class="{ current: !openMenu && ['/nosotros', '/epilepsia'].includes(route.path) }">Acerca de  </button>
       <button   type="button"      @click="toggleMenu('info')"        class="font-size-nav" :aria-expanded="openMenu === 'info'" :class="{ current: !openMenu && ['/equipo', '/conocimiento'].includes(route.path) }">Información</button>
       <NuxtLink to="/#contacto" @click="closeMenu"                    class="font-size-nav" :class="{ current: isCurrent('#contacto') }"   >Contacto   </NuxtLink>
     </nav>

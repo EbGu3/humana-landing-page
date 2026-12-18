@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { TypewriterSegment } from '~/composables/useTypewriter'
 import { whatsappUrl            } from '~/data/contact'
+import { yearsOfWork            } from '~/data/site'
 import videoSrc                   from '~/assets/videos/demo3.mp4'
 
 const showVideo   = ref(false)
@@ -16,12 +17,7 @@ const title: TypewriterSegment[] = [
   { text: '\nde difícil control' }
 ]
 
-const subTitle = () => {
-  const foundedYear = 2006
-  const currentYear = new Date().getFullYear()
-  const yearsWork   = currentYear - foundedYear
-  return `${yearsWork} años · Brindando calidad de vida`
-}
+const subTitle = () => `${yearsOfWork()} años · Brindando calidad de vida`
 
 const { parts, isDone } = useTypewriter(title)
 const fullTitle         = title.map(segment => segment.text).join('').replace(/\n/g, ' ')
@@ -118,7 +114,14 @@ const fullTitle         = title.map(segment => segment.text).join('').replace(/\
   line-height: 1.2;
 }
 
-.title .accent { color: #8a5fb0; }
+.title .accent {
+  background:              linear-gradient(90deg, #8a5fb0, var(--secondary));
+  background-clip:         text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break:         clone; /* el degradado se repite en cada línea si el texto salta */
+}
 
 .stack { display: grid; }
 

@@ -14,6 +14,10 @@ import { whatsappUrl  } from '~/data/contact'
       </div>
     </div>
 
+    <a href="#ayuda" class="scroll" aria-label="Ver más">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+    </a>
+
     <div class="media media-desktop">
       <img v-if="epilepsy.image" :src="epilepsy.image" alt="Epilepsia" class="cover" draggable="false">
       <div v-else class="cover placeholder">[IMAGEN]</div>
@@ -23,6 +27,7 @@ import { whatsappUrl  } from '~/data/contact'
 
 <style scoped>
 .epilepsy {
+  position:    relative;
   display:     flex;
   align-items: stretch;
   flex:        1;
@@ -122,11 +127,43 @@ import { whatsappUrl  } from '~/data/contact'
   color:           var(--primary);
 }
 
+/* flecha para bajar a la siguiente sección (igual que las demás) */
+.scroll {
+  position:        absolute;
+  bottom:          24px;
+  left:            50%;
+  z-index:         2;
+  translate:       -50% 0; /* centrada en la pantalla */
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  width:           40px;
+  height:          40px;
+  border:          1.5px solid var(--secondary);
+  border-radius:   50%;
+  background:      #fff;
+  color:           var(--secondary);
+  transition:      background-color .2s, color .2s;
+}
+
+.scroll:hover { background: var(--secondary); color: #fff; }
+
+.scroll svg {
+  width:           18px;
+  height:          18px;
+  fill:            none;
+  stroke:          currentColor;
+  stroke-width:    2;
+  stroke-linecap:  round;
+  stroke-linejoin: round;
+}
+
 @media (max-width: 900px) {
   .epilepsy { min-height: calc(100svh - 89px); }
 
   .content       { flex: 1; align-items: center; justify-content: center; padding: 32px 20px 40px; text-align: center; }
   .media-desktop { display: none; } /* en móvil no se muestra la imagen */
+  .scroll        { display: none; }
 
   .eyebrow         { justify-content: center; margin: 0 0 12px; }
   .eyebrow::after  { width: 28px; height: 1px; background: currentColor; content: ''; }

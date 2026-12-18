@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { tabs } from '~/data/menus'
 
-const specialties = tabs.find(tab => tab.label === 'Especialistas')!.items
+const specialties = tabs.find(tab => tab.label === 'Especialidades')!.items
 
 const { activeIndex, direction, next, previous, select, onPointerDown, onPointerUp, onPointerCancel } = useCarousel(specialties.length)
 const active = computed(() => specialties[activeIndex.value]!)

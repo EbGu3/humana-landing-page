@@ -8,6 +8,10 @@ useSeoMeta({
 <template>
   <main>
     <EpilepsySection />
+    <EpilepsyHelp />
+    <EpilepsyCure />
+    <EpilepsyProtocol />
+    <EpilepsyTips />
   </main>
 </template>
 
