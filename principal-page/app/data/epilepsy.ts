@@ -63,6 +63,7 @@ export interface AccordionOption {
 }
 
 export interface AccordionContent {
+  eyebrow?: string  // texto pequeño sobre el título (opcional): 'Tratamiento'
   title:   string
   accent?: string  // parte del título con degradado
   text?:   string  // párrafo debajo del título (opcional)
