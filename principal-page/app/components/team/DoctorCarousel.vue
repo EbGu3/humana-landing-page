@@ -156,7 +156,12 @@ const onPointerUp = (event: PointerEvent) => {
 }
 
 .title  { margin: 0 0 20px; }
-.accent { color: #8a5fb0; }
+.accent {
+  background:              linear-gradient(90deg, #8a5fb0, var(--secondary));
+  background-clip:         text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 .name   { margin: 0 0 12px; font-size: 28px; }
 
 .specialties {
@@ -241,7 +246,15 @@ const onPointerUp = (event: PointerEvent) => {
   cursor:          pointer;
 }
 
-.arrow { width: 32px; }
+.arrow {
+  width:         40px;
+  height:        40px;
+  border:        1px solid var(--primary);
+  border-radius: 50%;
+  transition:    background-color .2s, color .2s;
+}
+
+.arrow:hover { background: var(--primary); color: #fff; }
 
 .arrow svg {
   width:           18px;

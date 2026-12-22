@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { TypewriterSegment } from '~/composables/useTypewriter'
 import { whatsappUrl            } from '~/data/contact'
+import { yearsOfWork            } from '~/data/site'
 import videoSrc                   from '~/assets/videos/demo3.mp4'
 
 const showVideo   = ref(false)
@@ -16,12 +17,7 @@ const title: TypewriterSegment[] = [
   { text: '\nde difícil control' }
 ]
 
-const subTitle = () => {
-  const foundedYear = 2006
-  const currentYear = new Date().getFullYear()
-  const yearsWork   = currentYear - foundedYear
-  return `${yearsWork} años · Brindando calidad de vida`
-}
+const subTitle = () => `${yearsOfWork()} años · Brindando calidad de vida`
 
 const { parts, isDone } = useTypewriter(title)
 const fullTitle         = title.map(segment => segment.text).join('').replace(/\n/g, ' ')
@@ -51,11 +47,11 @@ const fullTitle         = title.map(segment => segment.text).join('').replace(/\
         <a :href="whatsappUrl" target="_blank" rel="noopener" class="btn btn-primary">Contáctanos</a>
         <NuxtLink to="/equipo" class="btn btn-outline">Nuestro equipo</NuxtLink>
       </div>
-
-      <a href="#especialidades" class="scroll" aria-label="Ver más">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
-      </a>
     </div>
+
+    <a href="#especialidades" class="scroll" aria-label="Ver más">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+    </a>
 
     <div class="media" aria-hidden="true">
       <video
@@ -84,11 +80,11 @@ const fullTitle         = title.map(segment => segment.text).join('').replace(/\
   position:        relative;
   z-index:         1;
   display:         flex;
-  flex:            0 0 58%;
+  flex:            0 0 50%; /* hasta donde empieza el video, para que el texto nunca quede debajo de él */
   flex-direction:  column;
   justify-content: center;
   box-sizing:      border-box;
-  padding:         48px 24px 72px clamp(24px, 6vw, 96px);
+  padding:         48px clamp(24px, 4vw, 64px) 72px clamp(24px, 6vw, 96px);
 }
 
 .eyebrow {
@@ -111,13 +107,21 @@ const fullTitle         = title.map(segment => segment.text).join('').replace(/\
 
 .title {
   margin:      0 0 32px;
+  font-size:   clamp(26px, 3.1vw, 62px);
   color:       var(--primary);
   font-family: 'Playfair Display', serif;
   font-weight: 600;
   line-height: 1.2;
 }
 
-.title .accent { color: #8a5fb0; }
+.title .accent {
+  background:              linear-gradient(90deg, #8a5fb0, var(--secondary));
+  background-clip:         text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break:         clone; /* el degradado se repite en cada línea si el texto salta */
+}
 
 .stack { display: grid; }
 
@@ -171,16 +175,24 @@ const fullTitle         = title.map(segment => segment.text).join('').replace(/\
 .btn-outline:hover   { background: var(--secondary); color: #fff; }
 
 .scroll {
+  position:        absolute;
+  bottom:          24px;
+  left:            50%;
+  z-index:         2;
+  translate:       -50% 0; /* centrada en la pantalla */
   display:         flex;
   align-items:     center;
   justify-content: center;
   width:           40px;
   height:          40px;
-  margin-top:      40px;
   border:          1.5px solid var(--secondary);
   border-radius:   50%;
+  background:      #fff; /* se lee bien tanto sobre el fondo blanco como sobre el video */
   color:           var(--secondary);
+  transition:      background-color .2s, color .2s;
 }
+
+.scroll:hover { background: var(--secondary); color: #fff; }
 
 .scroll svg {
   width:           18px;
@@ -233,7 +245,7 @@ const fullTitle         = title.map(segment => segment.text).join('').replace(/\
 @media (max-width: 900px) {
   .hero    { flex-direction: column; min-height: 0; }
   .content { flex: 1; align-items: center; padding: 32px 20px 48px; text-align: center; }
-  .media   { display: none; } /* en móvil no se muestra el video */
+  .media   { display: none; }
   .scroll  { display: none; }
 
   .eyebrow { justify-content: center; }

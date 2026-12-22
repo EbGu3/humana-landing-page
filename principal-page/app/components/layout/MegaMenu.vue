@@ -47,7 +47,7 @@ const selectTab = (tab: MenuTab) => {
         <div class="info">
           <h3 class="mg-center" >{{ activeItem.label }}</h3>
           <p v-if="activeItem.detail" style="text-align: center">{{ activeItem.detail }}</p>
-          <NuxtLink :to="activeItem.link ?? '#'" class="mg-center bt-select" @click="emit('navigate')">Más información →</NuxtLink>
+          <NuxtLink :to="activeItem.link || '#'" class="mg-center bt-select" @click="emit('navigate')">Más información →</NuxtLink>
         </div>
       </div>
       <div v-else class="preview">

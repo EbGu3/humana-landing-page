@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { tabs } from '~/data/menus'
 
-const specialties = tabs[0]!.items
+const specialties = tabs.find(tab => tab.label === 'Especialidades')!.items
 
 const { activeIndex, direction, next, previous, select, onPointerDown, onPointerUp, onPointerCancel } = useCarousel(specialties.length)
 const active = computed(() => specialties[activeIndex.value]!)
@@ -67,6 +67,7 @@ onMounted(() => {
 
         <span class="counter">{{ activeIndex + 1 }} de {{ specialties.length }}</span>
       </div>
+
     </div>
 
     <div class="media">
@@ -74,6 +75,9 @@ onMounted(() => {
         <img :key="active.id" :src="active.image" :alt="active.label" class="photo" draggable="false">
       </Transition>
     </div>
+    <a href="#testimonios" class="scroll" aria-label="Ver más">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+    </a>
   </section>
 </template>
 
@@ -195,7 +199,15 @@ onMounted(() => {
   cursor:          pointer;
 }
 
-.arrow { width: 32px; }
+.arrow {
+  width:         40px;
+  height:        40px;
+  border:        1px solid var(--primary);
+  border-radius: 50%;
+  transition:    background-color .2s, color .2s;
+}
+
+.arrow:hover { background: var(--primary); color: #fff; }
 
 .arrow svg {
   width:           18px;
@@ -253,6 +265,9 @@ onMounted(() => {
 .armed:not(.revealed) .content > *,
 .armed:not(.revealed) .media { opacity: 0; }
 
+/* la flecha de bajar también aparece y se desvanece con la sección */
+.armed:not(.revealed) .scroll { opacity: 0; }
+
 /* al salir se desvanece en lugar de desaparecer de golpe */
 .armed .content > *,
 .armed .media { transition: opacity .3s; }
@@ -277,7 +292,39 @@ onMounted(() => {
   to   { opacity: 1; transform: none; }
 }
 
+/* flecha para bajar a la siguiente sección (igual que la del inicio) */
+.scroll {
+  position:        absolute;
+  bottom:          24px;
+  left:            50%;
+  z-index:         2;
+  translate:       -50% 0; /* centrada en la pantalla */
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  width:           40px;
+  height:          40px;
+  border:          1.5px solid var(--secondary);
+  border-radius:   50%;
+  background:      #fff;
+  color:           var(--secondary);
+  transition:      background-color .2s, color .2s, opacity .3s;
+}
+
+.scroll:hover { background: var(--secondary); color: #fff; }
+
+.scroll svg {
+  width:           18px;
+  height:          18px;
+  fill:            none;
+  stroke:          currentColor;
+  stroke-width:    2;
+  stroke-linecap:  round;
+  stroke-linejoin: round;
+}
+
 @media (max-width: 900px) {
+  .scroll { display: none; } /* en móvil no se muestra, igual que en el inicio */
   /* ocupa toda la pantalla bajo el header: título arriba, el botón abajo; sin foto en móvil */
   .specialties {
     flex-direction: column;
@@ -291,13 +338,15 @@ onMounted(() => {
   .content { display: contents; }
 
   .eyebrow { order: 1; justify-content: center; margin: 0 0 8px; }
-  .eyebrow::before, .bar { display: none; }
+  .bar { display: none; }
+  .eyebrow::after { width: 28px; height: 1px; background: currentColor; content: ''; } /* línea a ambos lados, como en Testimonios */
   .title   { order: 2; margin: 0; font-size: clamp(30px, 8.5vw, 40px); }
   .accent { display: block; } /* "especialidades" en su propia línea */
 
   .media { display: none; }
 
   .info     { order: 4; min-height: 130px; margin-top: auto; }
+  .detail   { margin: 0 auto 24px; } /* el texto centrado, no pegado a la izquierda */
   .controls { order: 5; justify-content: center; margin-top: 12px; }
   .counter  { flex-basis: 100%; margin: 4px 0 0; text-align: center; }
 
@@ -314,5 +363,12 @@ onMounted(() => {
   .next-enter-active, .next-leave-active,
   .prev-enter-active, .prev-leave-active,
   .fade-enter-active, .fade-leave-active { transition: none; }
+}
+
+/* tablet vertical: todo junto y centrado, sin huecos enormes entre el título y el botón */
+@media (min-width: 601px) and (max-width: 900px) {
+  .specialties { justify-content: center; }
+  .info        { min-height: 140px; margin-top: 40px; }
+  .more        { align-self: center; width: min(320px, 100%); margin-top: 40px; }
 }
 </style>
